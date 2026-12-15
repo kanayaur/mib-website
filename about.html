@@ -1,258 +1,261 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark" data-motion="full" data-crt="off">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101313">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIB // About Men in Black</title>
+  <meta name="description" content="Agency charter, operational divisions, and security clearance tiers." />
 
-    <title>Exercise 8</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
 </head>
+<body data-page="about">
+  <div class="crt-overlay" aria-hidden="true"></div>
 
-<body>
-    <header>
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="index.html" aria-label="MIB home">
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12" />
+                <stop offset=".5" stop-color="#1B2A3B" />
+                <stop offset="1" stop-color="#0C0D12" />
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B" />
+                <stop offset=".65" stop-color="#0C0D12" />
+                <stop offset="1" stop-color="#050608" />
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track" />
+              <use href="#mib-track" transform="rotate(29 165 90)" />
+              <use href="#mib-track" transform="rotate(-29 165 90)" />
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
 
-                <!-- icon mark help me -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true"
-                    focusable="false">
-                    <defs>
-                        <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                            <stop stop-color="#d9e9eb" />
-                            <stop offset=".5" stop-color="#6f858c" />
-                            <stop offset="1" stop-color="#d9e9eb" />
-                        </linearGradient>
-                        <radialGradient id="orb">
-                            <stop stop-color="#eef8f8" />
-                            <stop offset=".7" stop-color="#b5c9ce" />
-                            <stop offset="1" stop-color="#72878c" />
-                        </radialGradient>
-                        <path id="track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
-                    </defs>
-                    <g fill="none" stroke="url(#ring)" stroke-width="1.6">
-                        <use href="#track" />
-                        <use href="#track" transform="rotate(29 165 90)" />
-                        <use href="#track" transform="rotate(-29 165 90)" />
-                    </g>
-                    <g transform="rotate(0 165 90)" fill="url(#orb)">
-                        <circle r="7">
-                            <animateMotion dur="7s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                        <circle r="7">
-                            <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                    </g>
-                    <g transform="rotate(29 165 90)" fill="url(#orb)">
-                        <circle r="7">
-                            <animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                        <circle r="7">
-                            <animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                    </g>
-                    <g transform="rotate(-29 165 90)" fill="url(#orb)">
-                        <circle r="7">
-                            <animateMotion dur="9s" begin="-2s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                        <circle r="7">
-                            <animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                    </g>
-                </svg>
-
-                MIB
-            </a>
-            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-controls="main-menu"
-                aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-list" id="main-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" aria-current="page">About</a></li>
-                <li class="dropdown">
-                    <button class="dropbtn" type="button" aria-expanded="false" aria-controls="services-menu"> Divisions
-                        <span class="chevron" aria-hidden="true">⌄</span>
-                    </button>
-                    <ul class="dropdown-content" id="services-menu">
-                        <li><a href="memory.html">Memory</a></li>
-                        <li><a href="mental.html">Mental</a></li>
-                        <li><a href="physical.html">Physical</a></li>
-                        <li><a href="invasion.html">Invasion</a></li>
-                    </ul>
-                </li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="reports.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="profile.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="about.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
         </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="index.html" class="mobile-nav-link">HOME</a>
+        <a href="reports.html" class="mobile-nav-link">REPORTS</a>
+        <a href="profile.html" class="mobile-nav-link">PROFILE</a>
+        <a href="about.html" class="mobile-nav-link is-active" aria-current="page">ABOUT</a>
+      </nav>
     </header>
 
-    <main id="content">
-        <section class="intel-section scroll-stage" data-stage="intel">
-            <div class="depth-scene">
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="page-stack">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">EST. 1956</div>
+            <h1 class="page-title">ABOUT MEN IN BLACK</h1>
+          </div>
+          <div class="meta-label">PUBLIC INTERNAL BRIEFING // LEVEL 01</div>
+        </div>
 
-                <div class="depth-layer depth-back" aria-hidden="true">
-                    <span>MEN IN BLACK</span>
-                    <span>PROTECTING EARTH SINCE 1961</span>
-                    <span>CLASSIFIED AGENCY</span>
-                </div>
-
-                <article class="intel-file depth-layer depth-front">
-                    <p class="eyebrow">MIB // CLASSIFIED PROFILE</p>
-
-                    <h1 class="glitch-text" data-text="WHO ARE WE?">
-                        WHO ARE WE?
-                    </h1>
-
-                    <p class="corrupt-text">
-                        The Men in Black is an independent organization responsible
-                        for monitoring extraterrestrial activity on Earth and
-                        maintaining peaceful relations between human and alien
-                        populations.
-                    </p>
-
-                    <p class="corrupt-text">
-                        Operating beyond conventional government structures,
-                        our agents investigate unusual activity, regulate
-                        extraterrestrial immigration, and respond to incidents
-                        that threaten intergalactic security.
-                    </p>
-
-                    <p class="corrupt-text">
-                        Most importantly, we make sure that everyday life on Earth
-                        continues without interruption. The public remains
-                        protected, the unusual remains unexplained, and our
-                        existence remains confidential.
-                </article>
-
-            </div>
-        </section>
-
-        <section class="security-zone scroll-stage" data-stage="security">
-            <div class="security-sticky">
-                <div class="classified-information">
-
-                    <p class="system-label">
-                        ORGANIZATION PROFILE // CLEARANCE LEVEL 01
-                    </p>
-                    <div class="about-block">
-                        <p class="about-number">01</p>
-                        <div>
-                            <h2>OUR PURPOSE</h2>
-                            <p>
-                                The Men in Black maintains peaceful relations
-                                between Earth's human population and extraterrestrial
-                                visitors living among them.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="about-block">
-                        <p class="about-number">02</p>
-                        <div>
-                            <h2>OUR OPERATIONS</h2>
-                            <p>
-                                Our agents monitor extraterrestrial immigration,
-                                investigate unusual activity and intervene whenever
-                                intergalactic incidents threaten public safety.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="about-block sensitive-information">
-                        <p class="about-number">03</p>
-                        <div>
-                            <h2>CLASSIFIED OPERATIONS</h2>
-                            <p>
-                                Certain divisions specialize in memory alteration,
-                                psychological intervention, physical containment
-                                and monitoring of
-                                <span class="sensitive">
-                                    unidentified extraterrestrial entities.
-                                </span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="security-warning" aria-hidden="true">
-                    UNAUTHORIZED INFORMATION DETECTED
-                </div>
-
-                <div class="redaction-defense" aria-hidden="true">
-
-                    <div class="redaction-noise">
-                        CLASSIFIED // CLASSIFIED // CLASSIFIED // CLASSIFIED
-                    </div>
-
-                    <div class="redaction-word" data-text="REDACTED">
-                        REDACTED
-                    </div>
-
-                    <div class="redaction-code">
-                        MIB SECURITY SYSTEM // ACCESS TERMINATED
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="access-denied">
-            <p class="eyebrow">
-                MIB INTERNAL SECURITY
+        <section class="about-hero" aria-label="Agency Charter">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="eyebrow" style="font-size:0.85rem;">More secretive than the C.I.A. More powerful than the F.B.I.</div>
+            <p class="body-copy">
+              Men in Black is an extra-governmental agency operating independently of national jurisdictions. Its mandate is straightforward: monitor extraterrestrial presence on Earth, administer off-world political asylum, and preserve the civilian veil without exception.
             </p>
-            <h2>YOU KNOW<br><em>TOO MUCH.</em></h2>
-            <p>
-                Your access to this document has been revoked. <br>
-                Initiate PROTOCOL 028.
+            <p class="body-copy">
+              Every employee surrenders their public identity upon induction. No credit history, no birth record, no external footprint. In exchange, the planet sleeps peacefully unaware of the intergalactic transit hub operating across its cities.
             </p>
+          </div>
+
+          <figure style="margin:0; display:flex; flex-direction:column; gap:0.45rem;">
+            <div style="border:1px solid var(--border-subtle);">
+              <div class="asset-slot has-image">
+                <img class="asset-slot-img" src="./assets/images/mib.jpg" alt="Men in Black Senior Field Operatives" loading="lazy" />
+              </div>
+            </div>
+          </figure>
         </section>
 
-        <section class="demo reveal finale" id="demo">
+        <section aria-label="Operational Divisions">
+          <div style="margin-bottom:1rem;">
+            <div class="eyebrow">AGENCY STRUCTURE</div>
+            <h2 class="section-title" style="margin-top:0.2rem;">OPERATIONAL DIVISIONS</h2>
+          </div>
+
+          <div class="divisions-grid">
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button type="button" class="sweep-row is-active" data-division-btn="records">
+                <div>
+                  <div class="meta-label sweep-muted"><span class="sweep-arrow">▶</span>DIV-01</div>
+                  <div style="font-weight:700; margin-top:0.15rem;">Records &amp; Archive Support</div>
+                </div>
+                <span class="meta-label sweep-muted">LEVEL 01</span>
+              </button>
+
+              <button type="button" class="sweep-row" data-division-btn="field">
+                <div>
+                  <div class="meta-label sweep-muted"><span class="sweep-arrow">▶</span>DIV-02</div>
+                  <div style="font-weight:700; margin-top:0.15rem;">Field Operations &amp; Containment</div>
+                </div>
+                <span class="meta-label sweep-muted">LEVEL 02–04</span>
+              </button>
+
+              <button type="button" class="sweep-row" data-division-btn="veil">
+                <div>
+                  <div class="meta-label sweep-muted"><span class="sweep-arrow">▶</span>DIV-03</div>
+                  <div style="font-weight:700; margin-top:0.15rem;">Memory &amp; Veil Integrity</div>
+                </div>
+                <span class="meta-label sweep-muted">LEVEL 03+</span>
+              </button>
+
+              <button type="button" class="sweep-row" data-division-btn="immigration">
+                <div>
+                  <div class="meta-label sweep-muted"><span class="sweep-arrow">▶</span>DIV-04</div>
+                  <div style="font-weight:700; margin-top:0.15rem;">Extraterrestrial Immigration</div>
+                </div>
+                <span class="meta-label sweep-muted">LEVEL 02</span>
+              </button>
+            </div>
+
             <div>
-                <p class="eyebrow">MIB SECURITY PROTOCOL</p>
-                <h2>
-                    INITIATE<br>
-                    <em>PROTOCOL 028</em>
-                </h2>
-                <p>
-                    Please remain calm. Face the device and activate
-                    the protocol below.
+              <article class="panel chamfer" data-division-panel="records">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="eyebrow">DIV-01 // LEVEL 01</span>
+                  <span class="meta-label">Supervisor Agent H</span>
+                </div>
+                <h3 class="section-title">Records &amp; Archive Support</h3>
+                <p class="body-copy">
+                  Classifies incoming field incident reports, verifies containment urgency, and maintains cross-referenced species and artifact indexes across Terminal Stations 001–040.
                 </p>
-                <button class="action flash-trigger" type="button">
-                    Activate
-                </button>
-                <span class="status" role="status" aria-live="polite">
-                </span>
-            </div>
-            <div class="device-stage">
-                <div class="device-image-layer" aria-hidden="true">
-                    <img src="memorywipe2.webp" alt="">
-                </div>
-                <div class="device" aria-hidden="true">
-                    <div class="device-light"></div>
-                    <div class="device-body"></div>
-                </div>
-            </div>
+              </article>
 
+              <article class="panel chamfer" data-division-panel="field" hidden>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="eyebrow">DIV-02 // LEVEL 02–04</span>
+                  <span class="meta-label">Chief Zed / Senior Command</span>
+                </div>
+                <h3 class="section-title">Field Operations &amp; Containment</h3>
+                <p class="body-copy">
+                  Responds directly to unlicensed planetary landings, hostile diplomatic incidents, and anomalous spatial events requiring on-site neutralization.
+                </p>
+              </article>
+
+              <article class="panel chamfer" data-division-panel="veil" hidden>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="eyebrow">DIV-03 // LEVEL 03+</span>
+                  <span class="meta-label">Internal Security Directorate</span>
+                </div>
+                <h3 class="section-title">Memory &amp; Veil Integrity</h3>
+                <p class="body-copy">
+                  Calibrates neuralyzer hardware, executes civilian cover narratives, and enforces Protocol 028 whenever internal clearance boundaries are breached.
+                </p>
+              </article>
+
+              <article class="panel chamfer" data-division-panel="immigration" hidden>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="eyebrow">DIV-04 // LEVEL 02</span>
+                  <span class="meta-label">Battery Park Arrival Hall</span>
+                </div>
+                <h3 class="section-title">Extraterrestrial Immigration</h3>
+                <p class="body-copy">
+                  Screens off-world refugees, issues biometric human shells, and tracks approved resident aliens living peacefully inside designated metropolitan sectors.
+                </p>
+              </article>
+            </div>
+          </div>
         </section>
-    </main>
-    <footer>We do not hold responsible for any memory losses after PROTOCOL 028 is activated.</footer>
-    <div class="flash-overlay" aria-hidden="true"></div>
-</body>
 
+        <section aria-label="Clearance Tiers">
+          <div style="margin-bottom:0.85rem;">
+            <div class="eyebrow">SECURITY PROTOCOL</div>
+            <h2 class="section-title" style="margin-top:0.2rem;">CLEARANCE TIERS</h2>
+          </div>
+
+          <div style="overflow-x:auto; border:1px solid var(--border-subtle); background:var(--bg-elevated);">
+            <table class="clearance-table">
+              <thead>
+                <tr>
+                  <th>LEVEL</th>
+                  <th>OPERATIONAL SCOPE</th>
+                  <th>TERMINAL 028 STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent);">LEVEL 01</td>
+                  <td>Records Support &amp; Archived Incident Reports</td>
+                  <td class="meta-label">Active on Terminal 028</td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent);">LEVEL 02</td>
+                  <td>Staff Directory, Active Field Telemetry &amp; Service History</td>
+                  <td class="meta-label">Restricted</td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent);">LEVEL 03–04</td>
+                  <td>Neuralyzer Telemetry &amp; Veil Breach Audits</td>
+                  <td class="meta-label">Restricted</td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent);">LEVEL 05+</td>
+                  <td>Council Directives &amp; Uncontained Spatial Anomalies</td>
+                  <td class="meta-label">Sealed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
 </html>

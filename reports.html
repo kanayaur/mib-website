@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full" data-crt="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIB // Available Reports</title>
+  <meta name="description" content="Inspect and select active MIB incident reports on the global orbital radar." />
+
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="reports">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12" />
+                <stop offset=".5" stop-color="#1B2A3B" />
+                <stop offset="1" stop-color="#0C0D12" />
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B" />
+                <stop offset=".65" stop-color="#0C0D12" />
+                <stop offset="1" stop-color="#050608" />
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track" />
+              <use href="#mib-track" transform="rotate(29 165 90)" />
+              <use href="#mib-track" transform="rotate(-29 165 90)" />
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="reports.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="profile.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="about.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
+        </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="index.html" class="mobile-nav-link">HOME</a>
+        <a href="reports.html" class="mobile-nav-link is-active" aria-current="page">REPORTS</a>
+        <a href="profile.html" class="mobile-nav-link">PROFILE</a>
+        <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      </nav>
+    </header>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="main-reports-wrap">
+        <div class="main-reports-toprow">
+          <h1 class="main-reports-kicker">AVAILABLE REPORTS</h1>
+          <span id="reportsQuotaLabel" class="meta-label">CLEARANCE LEVEL 01 // 0 OF 2 FILED</span>
+        </div>
+
+        <div id="reportsBreachBanner" class="notice-banner notice-banner--breach" hidden>
+          <div>
+            <div class="eyebrow" style="color:var(--danger);">CLEARANCE MIGRATION FAULT // FILE 028 EXPOSED</div>
+            <p class="body-copy" style="font-size:0.88rem;">
+              INCIDENT 028 bypassed Level 02+ sealing during the system update. Accessing this dossier is prohibited.
+            </p>
+          </div>
+          <a href="report-028.html" class="btn btn-danger btn-sm">OPEN INCIDENT 028 →</a>
+        </div>
+
+        <section id="mainReportZone" class="main-report-zone" aria-label="Global Anomaly Radar Selector">
+          <span class="frame-glow-line frame-glow-line--top" aria-hidden="true"></span>
+          <span class="frame-glow-line frame-glow-line--bottom" aria-hidden="true"></span>
+
+          <svg id="mainLeaderOverlay" class="main-leader-overlay" aria-hidden="true">
+            <polyline id="mainLeaderLine" fill="none" stroke="#50DBF4" stroke-width="1.35" stroke-linejoin="miter" />
+            <circle id="mainLeaderDot" r="3.2" fill="#50DBF4" />
+          </svg>
+
+          <div class="main-radar-col">
+            <div class="main-radar-header">
+              <span class="main-click-eyebrow">&lt; CLICK TO SELECT &gt;</span>
+              <div id="mainCasePill" class="main-case-pill">CASE REPORT #001</div>
+              <div id="radarCoordsReadout" class="main-coords-readout">40.7498° N // 73.8407° W</div>
+            </div>
+
+            <div class="main-globe-stage">
+              <svg viewBox="0 0 480 480" class="main-globe-svg" role="img" aria-label="Interactive MIB global orbital radar with 3 selectable case points">
+                <defs>
+                  <radialGradient id="mainGlobeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.16" />
+                    <stop offset="72%" stop-color="currentColor" stop-opacity="0.04" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <g style="color:var(--accent);">
+                  <circle cx="240" cy="240" r="218" fill="url(#mainGlobeGlow)" stroke="currentColor" stroke-width="2" stroke-opacity="0.82" />
+                  <circle cx="240" cy="240" r="134" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 6" stroke-opacity="0.45" />
+                  <ellipse cx="240" cy="240" rx="218" ry="84" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" />
+                  <ellipse cx="240" cy="240" rx="86" ry="218" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" />
+                  <line x1="22" y1="240" x2="458" y2="240" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" />
+                  <line x1="240" y1="22" x2="240" y2="458" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" />
+
+                  <g class="radar-sweep">
+                    <path d="M240 240 L240 22 A218 218 0 0 1 394 86 Z" fill="currentColor" fill-opacity="0.12" />
+                    <line x1="240" y1="240" x2="240" y2="22" stroke="currentColor" stroke-width="2" stroke-opacity="0.88" />
+                  </g>
+                </g>
+
+                <line id="radarTargetLine" x1="240" y1="240" x2="148" y2="162" stroke-dasharray="4 4" stroke-width="1.5" style="stroke:var(--accent);" />
+
+                <g
+                  class="radar-node"
+                  data-radar-select="001"
+                  data-x="148"
+                  data-y="162"
+                  data-title="CASE REPORT #001"
+                  data-coords="40.7498° N // 73.8407° W"
+                  style="cursor:pointer; color:var(--accent);"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Case Report #001 Edgar the Bug"
+                >
+                  <circle cx="148" cy="162" r="26" fill="transparent" />
+                  <circle class="radar-pulse" cx="148" cy="162" r="20" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <circle cx="148" cy="162" r="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65" />
+                  <rect class="radar-diamond" x="141" y="155" width="14" height="14" transform="rotate(45 148 162)" fill="currentColor" stroke="currentColor" stroke-width="2" />
+                  <text x="170" y="166" fill="var(--ink)" font-size="13" font-weight="700" font-family="monospace">#001</text>
+                </g>
+
+                <g
+                  class="radar-node"
+                  data-radar-select="002"
+                  data-x="352"
+                  data-y="188"
+                  data-title="CASE REPORT #002"
+                  data-coords="19.2400° N // 50.1200° E"
+                  style="cursor:pointer; color:var(--accent);"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Case Report #002 Amoni-Ram"
+                >
+                  <circle cx="352" cy="188" r="26" fill="transparent" />
+                  <circle class="radar-pulse" cx="352" cy="188" r="20" fill="none" stroke="currentColor" stroke-width="1.5" hidden />
+                  <circle cx="352" cy="188" r="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65" />
+                  <rect class="radar-diamond" x="345" y="181" width="14" height="14" transform="rotate(45 352 188)" fill="var(--bg)" stroke="currentColor" stroke-width="2" />
+                  <text x="374" y="192" fill="var(--muted)" font-size="13" font-family="monospace">#002</text>
+                </g>
+
+                <g
+                  class="radar-node"
+                  data-radar-select="028"
+                  data-x="258"
+                  data-y="366"
+                  data-title="INCIDENT ▇▇▇▇▇▇"
+                  data-coords-locked="██.████° N // CLEARANCE SEALED"
+                  data-coords-unlocked="40.7033° N // 74.0170° W"
+                  style="cursor:pointer; color:var(--danger);"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Incident 028"
+                >
+                  <circle cx="258" cy="366" r="26" fill="transparent" />
+                  <circle class="radar-pulse" cx="258" cy="366" r="20" fill="none" stroke="currentColor" stroke-width="1.5" hidden />
+                  <circle cx="258" cy="366" r="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65" />
+                  <rect class="radar-diamond" x="251" y="359" width="14" height="14" transform="rotate(45 258 366)" fill="var(--bg)" stroke="currentColor" stroke-width="2" />
+                  <text x="280" y="370" fill="var(--muted)" font-size="13" font-family="monospace">▇▇▇▇▇▇</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <aside class="main-preview-rail" aria-label="Selected Report Preview">
+            <article class="main-preview-card" data-preview-card="001">
+              <h2 class="main-preview-title">CASE REPORT<br />#001</h2>
+              <div class="main-preview-photo">
+                <img src="./assets/images/case-001-evidence.jpg" alt="Case Report #001 field response image addendum" loading="lazy" />
+              </div>
+              <p class="main-preview-excerpt">
+                At 22:14 EST, an unregistered Bug-class interceptor breached Earth atmosphere and impacted agricultural land in upstate New York. The occupant eliminated local resident Edgar and assumed his epidermis as a biological disguise while pursuing the Arquillian Galaxy across Manhattan.
+              </p>
+              <a href="report-001.html" class="main-preview-cta" data-report-cta="001">OPEN REPORT</a>
+              <div class="main-preview-pagination" aria-label="Report count">
+                <span>1</span>
+                <span data-reports-total>/2</span>
+              </div>
+            </article>
+
+            <article class="main-preview-card" data-preview-card="002" hidden>
+              <h2 class="main-preview-title">CASE REPORT<br />#002</h2>
+              <div class="main-preview-photo">
+                <div class="asset-slot" style="aspect-ratio:16/10; height:100%;">
+                  <div class="asset-slot-fallback">
+                    <svg viewBox="0 0 320 180" style="width:100%;height:100%" aria-hidden="true"><g stroke="#50DBF4" fill="none" stroke-width="1.25" stroke-opacity="0.8"><path d="M24 136 Q95 120 160 132 T296 128" stroke-opacity="0.4" /><rect x="78" y="76" width="24" height="58" /><rect x="112" y="54" width="28" height="80" /><polygon points="160,30 188,68 188,134 132,134 132,68" stroke-width="1.5" /><rect x="198" y="64" width="26" height="70" /><circle cx="160" cy="84" r="11" /></g></svg>
+                    <span class="asset-slot-hint">assets/images/case-002-evidence.jpg</span>
+                  </div>
+                  <img class="asset-slot-img" src="./assets/images/case-002-evidence.jpg" alt="Case Report #002 Amoni-Ram image addendum" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+                </div>
+              </div>
+              <p class="main-preview-excerpt">
+                Case #002 designates an extradimensional reality pocket anchored beneath the southern Arabian Desert, containing an intact Bronze-Age metallic metropolis carbon-dated to ~2400 BCE, subterranean reactors, and autonomous brass constructs designated ENTITY-001-A.
+              </p>
+              <a href="report-002.html" class="main-preview-cta" data-report-cta="002">OPEN REPORT</a>
+              <div class="main-preview-pagination" aria-label="Report count">
+                <span>2</span>
+                <span data-reports-total>/2</span>
+              </div>
+            </article>
+
+            <article class="main-preview-card" data-preview-card="028" hidden>
+              <h2 class="main-preview-title">INCIDENT<br />▇▇▇▇▇▇</h2>
+              <div class="main-preview-photo">
+                <div class="asset-slot" style="aspect-ratio:16/10; height:100%;">
+                  <div class="asset-slot-fallback">
+                    <svg viewBox="0 0 320 180" style="width:100%;height:100%" aria-hidden="true"><g fill="#FF6B81" opacity="0.28"><rect x="34" y="42" width="180" height="10" /><rect x="34" y="64" width="252" height="10" /><rect x="34" y="86" width="215" height="10" /><rect x="34" y="108" width="150" height="10" /></g><rect x="78" y="68" width="164" height="42" fill="#0C0D12" stroke="#FF6B81" stroke-width="1.5" /><text x="160" y="94" text-anchor="middle" fill="#FF6B81" font-size="12" font-family="monospace" font-weight="700" letter-spacing="2">SEALED // 028</text></svg>
+                    <span class="asset-slot-hint">assets/images/incident-028-evidence.jpg</span>
+                  </div>
+                  <img class="asset-slot-img" src="./assets/images/incident-028-evidence.jpg" alt="Incident 028 surveillance still" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+                </div>
+              </div>
+              <p id="preview028SummaryLocked" class="main-preview-excerpt">
+                Access denied under Clearance Level 01. Complete and verify Cases #001 and #002 during your assigned shift. Unauthorized access triggers Protocol 028.
+              </p>
+              <p id="preview028SummaryUnlocked" class="main-preview-excerpt" hidden>
+                Before your reassignment to Records Support, you held Clearance Level 05 as Senior Field Containment Lead. Opened via legacy permission fault during Network Update v4.2.
+              </p>
+              <button id="btnPreview028Locked" type="button" class="main-preview-cta main-preview-cta--locked">LOCKED // NO CLEARANCE</button>
+              <a id="linkPreview028Unlocked" href="report-028.html" class="main-preview-cta" hidden>OPEN INCIDENT 028</a>
+              <div class="main-preview-pagination" aria-label="Report count">
+                <span id="preview028Index">?</span>
+                <span data-reports-total>/2</span>
+              </div>
+            </article>
+          </aside>
+        </section>
+
+        <section class="recently-modified-section" aria-label="Recently Modified Reports">
+          <h2 class="main-reports-kicker">RECENTLY MODIFIED</h2>
+
+          <div class="recent-cards-grid">
+            <a href="report-001.html" class="cipher-card" data-recent-card="001">
+              <div class="cipher-card-top">
+                <svg class="cipher-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="13" rx="9" ry="4" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M8 11 C8 7 16 7 16 11" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span class="cipher-card-status" data-report-badge="001">TO REVIEW</span>
+              </div>
+              <div class="cipher-card-body">
+                <h3 class="cipher-card-title">CASE #001 — EDGAR THE BUG</h3>
+                <p class="cipher-card-desc">
+                  THREAT NEUTRALIZED AT FLUSHING MEADOWS–CORONA PARK BY AGENTS K AND J. WIDE-APERTURE NEURALYZER SWEEP LOGGED.
+                </p>
+              </div>
+              <div class="cipher-card-foot">OPEN REPORT →</div>
+            </a>
+
+            <a href="report-002.html" class="cipher-card" data-recent-card="002">
+              <div class="cipher-card-top">
+                <svg class="cipher-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <polygon points="12,3 17,9 17,20 7,20 7,9" stroke="currentColor" stroke-width="1.5" />
+                  <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span class="cipher-card-status" data-report-badge="002">TO REVIEW</span>
+              </div>
+              <div class="cipher-card-body">
+                <h3 class="cipher-card-title">CASE #002 — AMONI-RAM</h3>
+                <p class="cipher-card-desc">
+                  EXTRADIMENSIONAL BRONZE-AGE METALLIC METROPOLIS BENEATH THE ARABIAN DESERT HOUSING BRASS CONSTRUCTS.
+                </p>
+              </div>
+              <div class="cipher-card-foot">OPEN REPORT →</div>
+            </a>
+
+            <a id="recentCard028" href="report-028.html" class="cipher-card is-locked" data-recent-card="028" data-secret="true">
+              <div class="cipher-card-top">
+                <svg class="cipher-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M8 10 V7 A4 4 0 0 1 16 7 V10" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span class="cipher-card-status" data-report-badge="028">LOCKED // LVL 02+</span>
+              </div>
+              <div class="cipher-card-body">
+                <h3 class="cipher-card-title">INCIDENT ▇▇▇▇▇▇</h3>
+                <p class="cipher-card-desc">
+                  SEALED INTERNAL SECURITY RECORD REGARDING THE SECTOR 09 VEIL FRACTURE AND PERMANENT CONTAINMENT PROTOCOL.
+                </p>
+              </div>
+              <div id="recentCard028Foot" class="cipher-card-foot cipher-card-foot--danger">LOCKED // NO CLEARANCE</div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

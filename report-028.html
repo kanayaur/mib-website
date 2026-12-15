@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full" data-crt="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIB // Incident 028 — Subject Agent 028</title>
+  <meta name="description" content="Sealed internal security dossier: Incident 028." />
+
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="report-028">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div id="lrGlitchOverlay" class="lr-glitch-overlay" aria-hidden="true"></div>
+  <div id="lrSlamWarningPill" class="lr-slam-warning" hidden>UNAUTHORIZED INFORMATION DETECTED</div>
+  <div id="lrRedSlideCurtain" class="lr-red-slide-curtain" aria-hidden="true">
+    <div class="lr-red-slide-track" data-slide-dir="-1" data-slide-base="-6">UNAUTHORIZED ACCESS // CLEARANCE REVOKED // UNAUTHORIZED ACCESS // CLEARANCE REVOKED //</div>
+    <div class="lr-red-slide-track lr-red-slide-track--hollow" data-slide-dir="1" data-slide-base="-26">DO NOT READ FURTHER // SUBJECT 028 INTERCEPTED // DO NOT READ FURTHER // SUBJECT 028 INTERCEPTED //</div>
+    <div class="lr-red-slide-track" data-slide-dir="-1" data-slide-base="-12">CLASSIFIED LEVEL 05+ // SECURITY DISPATCHED TO FLOOR 14 // CLASSIFIED LEVEL 05+ // FLOOR 14 //</div>
+    <div class="lr-red-slide-track lr-red-slide-track--dim" data-slide-dir="1" data-slide-base="-32">PROTOCOL 028 ARMED // MEMORY INTEGRITY BREACH // PROTOCOL 028 ARMED // MEMORY BREACH //</div>
+    <div class="lr-red-slide-track lr-red-slide-track--hollow" data-slide-dir="-1" data-slide-base="-8">STOP SCROLLING // ACCESS TERMINATING // STOP SCROLLING // ACCESS TERMINATING //</div>
+    <div class="lr-red-slide-track" data-slide-dir="1" data-slide-base="-22">FILE LOCKDOWN // REMAIN SEATED AT TERMINAL 028 // FILE LOCKDOWN // TERMINAL 028 //</div>
+  </div>
+  <div id="neuralyzerFlash" class="neuralyzer-flash" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12" />
+                <stop offset=".5" stop-color="#1B2A3B" />
+                <stop offset="1" stop-color="#0C0D12" />
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B" />
+                <stop offset=".65" stop-color="#0C0D12" />
+                <stop offset="1" stop-color="#050608" />
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track" />
+              <use href="#mib-track" transform="rotate(29 165 90)" />
+              <use href="#mib-track" transform="rotate(-29 165 90)" />
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="reports.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="profile.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="about.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
+        </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="index.html" class="mobile-nav-link">HOME</a>
+        <a href="reports.html" class="mobile-nav-link is-active" aria-current="page">REPORTS</a>
+        <a href="profile.html" class="mobile-nav-link">PROFILE</a>
+        <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      </nav>
+    </header>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <section id="incidentLockedView" class="page-stack">
+        <div class="panel" style="border-color:var(--danger); max-width:640px; margin:2rem auto; text-align:center; align-items:center; padding:2.5rem 1.75rem;">
+          <div class="eyebrow" style="color:var(--danger);">CLEARANCE LEVEL 02+ REQUIRED</div>
+          <h1 class="page-title">ACCESS DENIED</h1>
+          <p class="muted-copy" style="max-width:46ch;">
+            Incident 028 is sealed by MIB Internal Security. Complete and verify both Level 01 shift reports (<strong>Case #001</strong> and <strong>Case #002</strong>) first.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; padding-top:0.5rem;">
+            <a href="reports.html" class="btn btn-primary">RETURN TO REPORTS →</a>
+            <a href="index.html" class="btn">RETURN HOME</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="incidentUnlockedView" hidden>
+
+        <section id="lrStage1" class="lr-frame-stage" aria-label="Checking Clearance">
+          <div class="lr-frame-main">
+            <div class="lr-center-stage">
+              <div class="lr-sub-kicker">&lt; CONFIRMING IDENTITY &gt;</div>
+              <h1 class="lr-display-heading">CHECKING CLEARANCE...</h1>
+
+              <div class="lr-camera-box" aria-label="Biometric Optical Camera Scanner">
+                <video id="scannerVideo" class="lr-camera-video" autoplay playsinline muted hidden></video>
+                <canvas id="scannerFallbackCanvas" class="lr-camera-fallback" width="760" height="360"></canvas>
+                <div class="lr-crt-noise" aria-hidden="true"></div>
+                <div class="lr-crt-grain" aria-hidden="true"></div>
+                <div class="lr-scan-beam" aria-hidden="true"></div>
+                <div class="lr-camera-hud">
+                  <span id="scannerFeedStatus">OPTICAL SENSOR // REQUESTING FEED</span>
+                  <span id="scannerProgressPct">SCANNING 00%</span>
+                </div>
+              </div>
+            </div>
+            <div class="lr-stage-footer">&lt; KEEP THIS NETWORK SECURE &gt;</div>
+          </div>
+        </section>
+
+        <section id="lrStage2" class="lr-frame-stage lr-stage-denied" aria-label="Access Denied" hidden>
+          <div class="lr-frame-main">
+            <div class="lr-center-stage">
+              <div class="lr-sub-kicker">&lt; ACCESS DENIED &gt;</div>
+              <h1 class="lr-display-heading lr-display-heading--danger">YOU DO NOT HAVE CLEARANCE.</h1>
+            </div>
+            <div class="lr-stage-footer">&lt; KEEP THIS NETWORK SECURE &gt;</div>
+          </div>
+        </section>
+
+        <section id="lrStage3" class="lr-frame-stage" aria-label="Incident 028 Restricted Dossier" hidden>
+          <div class="lr-frame-main lr-frame-main--scroll">
+            <div class="lr-bypass-hero lr-erase-block" data-erase-block>
+              <div class="lr-sub-kicker">&lt; ACCESS CLEAR &gt;</div>
+              <h1 class="lr-display-heading">CLEARANCE BYPASSED</h1>
+              <div class="lr-scroll-cue">SCROLL DOWN TO INSPECT RESTRICTED RECORD ↓</div>
+            </div>
+
+            <div class="lr-warning-spacer lr-erase-block" data-erase-block>
+              <h2 class="lr-display-heading">DO NOT SHARE THIS DOCUMENT.</h2>
+            </div>
+
+            <div class="lr-doc-outer">
+              <article class="hifi-report-doc">
+                <span class="frame-glow-line frame-glow-line--top" aria-hidden="true"></span>
+                <span class="frame-glow-line frame-glow-line--bottom" aria-hidden="true"></span>
+
+                <div class="lr-erase-block" data-erase-block style="display:flex; flex-direction:column; gap:1.1rem;">
+                  <h2 class="hifi-report-title">CASE REPORT #000 - AGENT 028</h2>
+                  <div class="hifi-meta-stack">
+                    <div class="hifi-meta-row">
+                      <span class="hifi-meta-key">LOCATION OF INCIDENT</span>
+                      <span class="hifi-meta-val">NEW YORK, MANHATTAN</span>
+                    </div>
+                    <div class="hifi-meta-row">
+                      <span class="hifi-meta-key">DATE, TIME</span>
+                      <span class="hifi-meta-val">WEDNESDAY, 16 OCTOBER 2027, 04:43 P.M.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="hifi-inline-copy lr-erase-block" data-erase-block>
+                  <strong class="hifi-inline-heading">CURRENT CONTAINMENT PROCEDURE:</strong>Subject 028 is to remain permanently assigned to Records Support Terminal 028 under Level 01 restricted clearance. All biometric terminals within Sub-Level 09 are configured to log associative memory spikes and execute immediate Protocol 028 neuralyzer recalibration whenever Subject 028 reconstructs prior personnel history.
+                </p>
+
+                <p class="hifi-inline-copy lr-erase-block" data-erase-block>
+                  <strong class="hifi-inline-heading">DESCRIPTION:</strong>Subject 028—currently logged in at this workstation—was not inducted as a clerical archivist. Ten years prior to this shift cycle, you held Clearance Level 05 as Senior Field Containment Lead before the Sector 09 breach. In lieu of termination, the Council ordered the permanent erasure of your civilian identity and placed you inside an indefinite memory-calibration loop.
+                </p>
+
+                <section class="hifi-addendum is-open lr-erase-block" data-erase-block aria-label="Addendum 1: Purged Birth Certificate">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="true">&lt; CLOSE ADDENDUM &gt;</button>
+                  <div class="hifi-addendum-body">
+                    <div class="lr-media-split">
+                      <figure class="hifi-photo-frame" style="margin:0;">
+                        <div class="hifi-photo-media">
+                          <div class="asset-slot" style="aspect-ratio:16/10; height:100%;">
+                            <div class="asset-slot-fallback">
+                              <svg viewBox="0 0 560 350" style="width:100%; height:100%; display:block;" role="img" aria-label="MIB Identity Network CRT screen showing Birth Certificate stamped DELETED">
+                                <rect width="560" height="350" fill="#171E24" />
+                                <rect x="16" y="14" width="406" height="278" rx="10" fill="#1F2E35" stroke="#50DBF4" stroke-opacity="0.35" stroke-width="1.5" />
+                                <rect x="28" y="26" width="382" height="254" rx="6" fill="#2A3E42" />
+                                <rect x="44" y="42" width="350" height="222" fill="#B9D0CC" opacity="0.92" />
+                                <text x="219" y="64" text-anchor="middle" fill="#132229" font-family="serif" font-size="11" font-weight="700">Bureau of Records and Statistics — Dept. of Health New York</text>
+                                <text x="219" y="88" text-anchor="middle" fill="#0C0D12" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.2">CERTIFICATION OF BIRTH</text>
+                                <line x1="64" y1="98" x2="374" y2="98" stroke="#132229" stroke-width="1" />
+                                <text x="64" y="122" fill="#1B2A3B" font-family="monospace" font-size="10">NAME OF CHILD:</text>
+                                <text x="64" y="146" fill="#1B2A3B" font-family="monospace" font-size="10">DATE OF BIRTH:</text>
+                                <text x="64" y="170" fill="#1B2A3B" font-family="monospace" font-size="10">PARENTS / KIN:</text>
+                                <text x="64" y="218" fill="#1B2A3B" font-family="monospace" font-size="9">REGISTRAR ARCHIVE SEAL // BOROUGH OF MANHATTAN</text>
+                                <text x="64" y="242" fill="#1B2A3B" font-family="monospace" font-size="9">STATUS: FEDERAL &amp; MUNICIPAL LEDGERS PURGED</text>
+                                <rect x="155" y="109" width="212" height="16" fill="#0C0D12" />
+                                <rect x="155" y="133" width="180" height="16" fill="#0C0D12" />
+                                <rect x="155" y="157" width="196" height="16" fill="#0C0D12" />
+                                <rect x="44" y="126" width="350" height="46" fill="#0C0D12" opacity="0.88" />
+                                <text x="219" y="159" text-anchor="middle" fill="#46F08A" font-family="monospace" font-size="36" font-weight="800" letter-spacing="6">DELETED</text>
+                                <text x="488" y="34" text-anchor="middle" fill="#50DBF4" font-family="monospace" font-size="10" font-weight="700">MIB IDENTI-NET</text>
+                                <rect x="444" y="52" width="88" height="22" rx="11" fill="#0C0D12" stroke="#50DBF4" stroke-opacity="0.4" />
+                                <text x="488" y="67" text-anchor="middle" fill="#99AFC3" font-family="monospace" font-size="9">VERIFY</text>
+                                <rect x="444" y="84" width="88" height="22" rx="11" fill="#173828" stroke="#46F08A" stroke-width="1.4" />
+                                <text x="488" y="99" text-anchor="middle" fill="#46F08A" font-family="monospace" font-size="9" font-weight="700">ERASE ●</text>
+                                <rect x="444" y="116" width="88" height="22" rx="11" fill="#0C0D12" stroke="#50DBF4" stroke-opacity="0.3" />
+                                <text x="488" y="131" text-anchor="middle" fill="#99AFC3" font-family="monospace" font-size="9">PURGE DNA</text>
+                                <rect x="444" y="148" width="88" height="22" rx="11" fill="#0C0D12" stroke="#50DBF4" stroke-opacity="0.3" />
+                                <text x="488" y="163" text-anchor="middle" fill="#99AFC3" font-family="monospace" font-size="9">KIN WIPE</text>
+                                <text x="488" y="218" text-anchor="middle" fill="#46F08A" font-family="monospace" font-size="9" font-weight="700">CORE DELETED</text>
+                                <g font-family="monospace" font-size="8.5" fill="#99AFC3">
+                                  <rect x="20" y="308" width="86" height="24" fill="#111620" stroke="#50DBF4" stroke-opacity="0.3" />
+                                  <text x="63" y="324" text-anchor="middle">TEMPORARY</text>
+                                  <rect x="112" y="308" width="90" height="24" fill="#1B2A3B" stroke="#50DBF4" />
+                                  <text x="157" y="324" text-anchor="middle" fill="#50DBF4" font-weight="700">PERMANENT</text>
+                                  <rect x="208" y="308" width="102" height="24" fill="#111620" stroke="#50DBF4" stroke-opacity="0.3" />
+                                  <text x="259" y="324" text-anchor="middle">IDENTIFICATION</text>
+                                  <rect x="316" y="308" width="102" height="24" fill="#111620" stroke="#50DBF4" stroke-opacity="0.3" />
+                                  <text x="367" y="324" text-anchor="middle">FINGERPRINTS</text>
+                                </g>
+                              </svg>
+                              <span class="asset-slot-hint">assets/images/incident-028-birth-cert.png</span>
+                            </div>
+                            <img class="asset-slot-img" src="./assets/images/incident-028-birth-cert.png" alt="Deleted birth certificate of Subject 028" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+                          </div>
+                          <button type="button" class="hifi-photo-icon hifi-photo-icon--info" aria-label="Toggle record metadata" aria-expanded="false" title="Details">i</button>
+                          <button type="button" class="hifi-photo-icon hifi-photo-icon--expand" aria-label="Expand image fullscreen" title="Expand">⤢</button>
+                          <div class="hifi-photo-tooltip" hidden>
+                            <strong>DIRECTIVE 09-E // IDENTITY PURGE</strong><br />
+                            All municipal birth, tax, and next-of-kin ledgers permanently erased from terrestrial registries.
+                          </div>
+                        </div>
+                        <figcaption class="hifi-photo-caption">Purged Civilian Record // Subject 028</figcaption>
+                      </figure>
+                      <div class="hifi-media-text">
+                        <p class="hifi-inline-copy">
+                          Every trace of Subject 028’s pre-induction identity—birth registry, municipal school records, tax identifiers, next-of-kin correspondence, and biometric fingerprints—was scrubbed across federal and civilian databases under Directive 09-E.
+                        </p>
+                        <p class="hifi-inline-copy">
+                          Complete erasure of personal history is mandatory for containment stability. Any surviving external anchor increases the probability that Subject 028 will reject the Records Support persona and attempt to locate former Sector 09 witnesses.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom">&lt; CLOSE ADDENDUM &gt;</button>
+                </section>
+
+                <p class="hifi-inline-copy lr-erase-block" data-erase-block>
+                  Routine archive audits following Reset Cycle #06 flagged an anomalous local draft cache stored inside Terminal 028’s diagnostic buffer. Despite full memory recalibration, Subject 028 repeatedly discovers the same permission gap during system updates and attempts to leave messages across resets.
+                </p>
+
+                <section class="hifi-addendum is-open lr-erase-block" data-erase-block aria-label="Addendum 2: Unknown Signal Chat Log">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="true">&lt; CLOSE ADDENDUM &gt;</button>
+                  <div class="hifi-addendum-body">
+                    <div class="hifi-inner-card">
+                      <span class="hifi-card-badge">RECORDED TRANSCRIPTION // UNKNOWN SIGNAL</span>
+                      <p class="hifi-inline-copy">
+                        Intercepted single-origin text stream transmitted from Terminal 028 to itself during the previous breach window. No external sender or recipient account exists on the MIB relay—every line was typed by Subject 028 minutes before Internal Security entered the room.
+                      </p>
+                      <div class="hifi-sensor-outer">
+                        <div class="hifi-sensor-fill">
+                          <div class="hifi-sensor-title lr-sensor-title-flex">
+                            <span>UNKNOWN SIGNAL — CHANNEL 028 (SINGLE USER)</span>
+                            <span>CYCLE #<span data-reset-count>07</span> // INTERCEPTED</span>
+                          </div>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[04:41:09]:</span>&lt;USER 028&gt; If this stayed in the buffer, listen to me. Do NOT look up at the camera in the corner.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[04:41:24]:</span>&lt;USER 028&gt; You are reading your own file. I know it feels like the first time you unlocked it. It isn’t. This is cycle #<span data-reset-count>07</span> at this exact desk.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[04:41:41]:</span>&lt;USER 028&gt; Look behind your left ear if you don’t believe me. The medical scan below explains why you never question why you have no home address.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[04:42:03]:</span>&lt;USER 028&gt; Keep scrolling fast. The page is already scrubbing what we just read. I can hear boots outside Door 14—they’re bringing the light again.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[04:42:18]:</span>&lt;USER 028&gt; Whatever they tell you after the flash, DO NOT FORGET WHAT HAPPENED AT SECTOR 09—</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom">&lt; CLOSE ADDENDUM &gt;</button>
+                </section>
+
+                <p class="hifi-inline-copy lr-erase-block" data-erase-block>
+                  Because repeated neuralyzer discharge alone failed to suppress Subject 028’s investigative reflexes after Cycle #03, Medical Division authorized targeted micro-neural intervention to sever involuntary doubt pathways while preserving clerical literacy and archival pattern recognition.
+                </p>
+
+                <section class="hifi-addendum is-open lr-erase-block" data-erase-block aria-label="Addendum 3: Brain Activity Medical Record">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="true">&lt; CLOSE ADDENDUM &gt;</button>
+                  <div class="hifi-addendum-body">
+                    <div class="lr-media-split">
+                      <figure class="hifi-photo-frame" style="margin:0;">
+                        <div class="hifi-photo-media">
+                          <div class="asset-slot" style="aspect-ratio:16/10; height:100%;">
+                            <div class="asset-slot-fallback">
+                              <svg viewBox="0 0 560 350" style="width:100%; height:100%; display:block;" role="img" aria-label="Classified neurological medical record showing intentionally severed inquiry pathways">
+                                <rect width="560" height="350" fill="#1A2128" />
+                                <rect x="18" y="16" width="524" height="318" rx="14" fill="#9CA8A6" stroke="#50DBF4" stroke-opacity="0.3" stroke-width="1.5" />
+                                <rect x="30" y="28" width="500" height="294" rx="8" fill="#B5BFA8" opacity="0.88" />
+                                <text x="48" y="54" fill="#182026" font-family="monospace" font-size="10" font-weight="700">&gt; CLASSIFIED DATA 028-NEURO</text>
+                                <text x="512" y="54" text-anchor="end" fill="#182026" font-family="monospace" font-size="10">T4 ELECTRIC NEUROLOGY IMPULSE</text>
+                                <line x1="48" y1="62" x2="512" y2="62" stroke="#182026" stroke-width="1" />
+                                <text x="48" y="84" fill="#182026" font-family="monospace" font-size="10" font-weight="700">SUBJECT: AGENT 028 [ACTIVE LOOP]</text>
+                                <text x="48" y="102" fill="#182026" font-family="monospace" font-size="9.5">PROCEDURE: PREFRONTAL INQUIRY SEVERANCE</text>
+                                <text x="48" y="122" fill="#182026" font-family="monospace" font-size="9">NERVES ABLATED: 14 ASSOCIATIVE TRACTS</text>
+                                <rect x="48" y="132" width="218" height="11" fill="#0C0D12" />
+                                <text x="48" y="158" fill="#182026" font-family="monospace" font-size="9">COMPLIANCE INDEX: 94.2% (STABLE)</text>
+                                <rect x="48" y="166" width="184" height="11" fill="#0C0D12" />
+                                <text x="48" y="192" fill="#182026" font-family="monospace" font-size="9">AUTHORIZED: MIB MEDICAL COMMAND</text>
+                                <g transform="translate(48, 206)">
+                                  <rect width="102" height="84" fill="#0C0D12" stroke="#182026" />
+                                  <ellipse cx="51" cy="42" rx="34" ry="30" fill="none" stroke="#99AFC3" stroke-width="1.5" />
+                                  <path d="M51 14 V70 M32 32 Q51 44 70 32" stroke="#50DBF4" stroke-width="1.3" fill="none" />
+                                  <line x1="36" y1="24" x2="48" y2="36" stroke="#FF6B81" stroke-width="2" />
+                                  <line x1="66" y1="24" x2="54" y2="36" stroke="#FF6B81" stroke-width="2" />
+                                  <text x="51" y="79" text-anchor="middle" fill="#FF6B81" font-family="monospace" font-size="7.5">SEVERED ZONE A</text>
+                                </g>
+                                <g transform="translate(160, 206)">
+                                  <rect width="102" height="84" fill="#0C0D12" stroke="#182026" />
+                                  <ellipse cx="51" cy="42" rx="34" ry="30" fill="none" stroke="#99AFC3" stroke-width="1.5" />
+                                  <circle cx="38" cy="40" r="7" fill="none" stroke="#FF6B81" stroke-width="1.5" />
+                                  <circle cx="64" cy="40" r="7" fill="none" stroke="#FF6B81" stroke-width="1.5" />
+                                  <line x1="45" y1="40" x2="57" y2="40" stroke="#FF6B81" stroke-dasharray="2 2" stroke-width="1.5" />
+                                  <text x="51" y="79" text-anchor="middle" fill="#50DBF4" font-family="monospace" font-size="7.5">0.5 AMPS // LOG 07</text>
+                                </g>
+                                <g transform="translate(320, 82)" stroke="#182026" fill="none">
+                                  <rect width="184" height="208" fill="#A5B09B" stroke="#182026" stroke-width="1" />
+                                  <ellipse cx="92" cy="86" rx="54" ry="64" stroke-width="1.5" />
+                                  <path d="M56 64 C70 44, 114 44, 128 64 C132 92, 112 114, 92 118 C72 114, 52 92, 56 64 Z" stroke-dasharray="3 3" stroke-width="1.2" />
+                                  <circle cx="72" cy="68" r="5" fill="#FF6B81" stroke="none" />
+                                  <circle cx="112" cy="68" r="5" fill="#FF6B81" stroke="none" />
+                                  <circle cx="92" cy="94" r="5" fill="#FF6B81" stroke="none" />
+                                  <line x1="72" y1="68" x2="112" y2="68" stroke="#FF6B81" stroke-width="1.4" stroke-dasharray="3 3" />
+                                  <text x="92" y="174" text-anchor="middle" fill="#182026" stroke="none" font-family="monospace" font-size="8.5" font-weight="700">NEURAL INQUIRY NODES: CUT</text>
+                                  <text x="92" y="190" text-anchor="middle" fill="#182026" stroke="none" font-family="monospace" font-size="8">NO. 1125/88 // DR. E. GROSS</text>
+                                </g>
+                              </svg>
+                              <span class="asset-slot-hint">assets/images/incident-028-brain-scan.jpg</span>
+                            </div>
+                            <img class="asset-slot-img" src="./assets/images/incident-028-brain-scan.jpg" alt="Neurological compliance scan of Subject 028" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+                          </div>
+                          <button type="button" class="hifi-photo-icon hifi-photo-icon--info" aria-label="Toggle medical record metadata" aria-expanded="false" title="Details">i</button>
+                          <button type="button" class="hifi-photo-icon hifi-photo-icon--expand" aria-label="Expand scan fullscreen" title="Expand">⤢</button>
+                          <div class="hifi-photo-tooltip" hidden>
+                            <strong>MEDICAL LOG // SUB-LEVEL 09</strong><br />
+                            14 dorsolateral prefrontal inquiry tracts severed prior to Cycle #04 to suppress questioning.
+                          </div>
+                        </div>
+                        <figcaption class="hifi-photo-caption">Neurological Compliance Scan // Subject 028</figcaption>
+                      </figure>
+                      <div class="hifi-media-text">
+                        <p class="hifi-inline-copy">
+                          Cortical telemetry confirms fourteen associative nerve clusters along the dorsolateral prefrontal cortex were intentionally severed prior to Cycle #04. The procedure blunts instinctive skepticism and prevents spontaneous recall of pre-breach field tactics.
+                        </p>
+                        <p class="hifi-inline-copy">
+                          Medical Division notes that while emotional resistance has dropped by 89%, residual curiosity spikes remain triggered whenever Subject 028 encounters unredacted Sector 09 coordinates.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom">&lt; CLOSE ADDENDUM &gt;</button>
+                </section>
+
+                <p class="hifi-inline-copy lr-erase-block" data-erase-block>
+                  Continuous optical surveillance remains active inside Workstation 028 at all hours. Should Subject 028 bypass Level 01 permissions, automated telemetry flags floor security in real time while mirroring your current room feed directly to Sub-Level 09 oversight.
+                </p>
+
+                <figure class="lr-live-viewfinder lr-erase-block" data-erase-block aria-label="Live CCTV Surveillance Feed of Workstation 028">
+                  <div class="asset-slot lr-live-slot">
+                    <div class="asset-slot-fallback">
+                      <svg class="lr-live-scene" viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="cctvBgLive" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1A2C27" />
+                            <stop offset="55%" stop-color="#0E1A18" />
+                            <stop offset="100%" stop-color="#091010" />
+                          </linearGradient>
+                          <radialGradient id="deskGlowLive" cx="52%" cy="56%" r="36%">
+                            <stop offset="0%" stop-color="#50DBF4" stop-opacity="0.3" />
+                            <stop offset="100%" stop-color="#50DBF4" stop-opacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <rect width="960" height="400" fill="url(#cctvBgLive)" />
+                        <g stroke="#7FA89D" stroke-opacity="0.28" fill="none" stroke-width="1.4">
+                          <polygon points="0,0 240,95 240,305 0,400" fill="#12211D" fill-opacity="0.55" />
+                          <polygon points="960,0 720,95 720,305 960,400" fill="#12211D" fill-opacity="0.55" />
+                          <rect x="240" y="95" width="480" height="210" fill="#0B1513" />
+                          <rect x="370" y="28" width="220" height="14" fill="#CBE7DF" fill-opacity="0.35" stroke="none" />
+                          <rect x="615" y="135" width="72" height="170" fill="#08100F" stroke-opacity="0.45" />
+                          <rect x="330" y="242" width="230" height="14" fill="#1D2F2C" />
+                          <rect x="348" y="256" width="12" height="58" fill="#152421" />
+                          <rect x="530" y="256" width="12" height="58" fill="#152421" />
+                          <rect x="392" y="182" width="106" height="60" fill="#162E35" stroke="#50DBF4" stroke-opacity="0.6" />
+                        </g>
+                        <rect width="960" height="400" fill="url(#deskGlowLive)" />
+                        <g fill="#080D0E" opacity="0.92">
+                          <ellipse cx="445" cy="212" rx="22" ry="26" />
+                          <path d="M388 308 C394 252, 418 238, 445 238 C472 238, 496 252, 502 308 Z" />
+                        </g>
+                        <rect x="380" y="172" width="130" height="136" fill="none" stroke="#50DBF4" stroke-dasharray="6 5" stroke-opacity="0.65" stroke-width="1.2" />
+                        <text x="386" y="164" fill="#50DBF4" font-family="monospace" font-size="11" font-weight="700">TRACKING: SUBJECT 028 // ACTIVE</text>
+                      </svg>
+                    </div>
+                    <img class="asset-slot-img lr-live-photo" src="./assets/images/incident-028-live-feed.jpg" alt="Live surveillance room feed of Workstation 028" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+                  </div>
+                  <div class="lr-live-crt" aria-hidden="true"></div>
+                  <span class="vf-corner vf-corner--tl" aria-hidden="true"></span>
+                  <span class="vf-corner vf-corner--tr" aria-hidden="true"></span>
+                  <span class="vf-corner vf-corner--bl" aria-hidden="true"></span>
+                  <span class="vf-corner vf-corner--br" aria-hidden="true"></span>
+                  <div class="lr-live-hud-top">
+                    <span>ROOM 028 // WORKSTATION CAM</span>
+                    <span><span class="lr-rec-dot"></span>LIVE FEED</span>
+                  </div>
+                  <div class="lr-live-hud-bottom">
+                    <span>14 FLR // SUB-LEVEL 09<br /><span style="opacity:0.65;">assets/images/incident-028-live-feed.jpg</span></span>
+                    <span id="liveRoomTimecode" class="lr-live-timecode">R+11:04:25;20</span>
+                  </div>
+                </figure>
+
+                <!-- LONG BOTTOM CATASTROPHE PARAGRAPHS -> SLIDING RED WORDS SLAM ON CENTER VIEW -> GLITCH CUT TO LAST REPORT 4 -->
+                <section id="catastropheClimaxBlock" class="lr-catastrophe-block" aria-label="Incident 028 Catastrophe Record">
+                  <div class="lr-catastrophe-kicker">SEALED COUNCIL RECORD // SECTOR 09 BREACH LOG (10 YEARS PRIOR)</div>
+
+                  <p class="hifi-inline-copy">
+                    <strong class="hifi-inline-heading">INCIDENT 028 — CHRONOLOGY OF THE SECTOR 09 CATASTROPHE:</strong>At 16:12 EST on 16 October, ten years prior to the current calibration cycle, Sub-Level 09 containment telemetry registered an unscheduled <span class="lr-redact-inline">dimensional aperture</span> beneath Battery Park Headquarters. Standard operating manuals mandated immediate thermal sealing of Chamber 09 without visual inspection, yet Senior Field Containment Lead 028 overrode the automated bulkhead locks from the observation gallery and entered the chamber alone after intercepting an unencrypted distress beacon originating from inside the vault.
+                  </p>
+
+                  <p class="hifi-inline-copy">
+                    <strong class="hifi-inline-heading">CHAMBER 09 DISCOVERY &amp; UNAUTHORIZED SHUTDOWN:</strong>Recovered helmet audio confirms that the occupant held inside the <span class="lr-redact-inline">harmonic stabilizer field</span> was not a rogue hostile incursion as entered on the public agency ledger, but a senior <span class="lr-redact-inline">interstellar diplomatic envoy</span> detained off-record for nearly four decades to extract orbital transit propulsion schematics. Upon realizing the Council had fabricated the threat dossier to justify indefinite extraction, Subject 028 manually disengaged all four containment pylons at 16:43 P.M., collapsing the pocket field while the envoy’s escort craft were still holding cloaked orbit above lower Manhattan.
+                  </p>
+
+                  <p class="hifi-inline-copy">
+                    <strong class="hifi-inline-heading">ATMOSPHERIC FRACTURE &amp; CASUALTY TOLL:</strong>Within forty-two seconds of pylon shutdown, the destabilized rift tore upward through the Hudson transit corridor, disabling terrestrial radar cloaking across three boroughs and exposing <span class="lr-redact-inline">eleven off-world vessels</span> directly above civilian airspace during peak evening commute. Emergency tactical squads dispatched to re-anchor the stabilizer were caught in the backwash pulse; <span class="lr-redact-inline">six senior field agents</span> were lost before auxiliary generators forced the aperture closed, requiring the largest coordinated wide-aperture neuralyzer discharge in Men in Black operational history across Manhattan, Brooklyn, and Jersey City.
+                  </p>
+
+                  <p class="hifi-inline-copy">
+                    <strong class="hifi-inline-heading">CLOSED TRIBUNAL &amp; SENTENCE OF TERMINAL 028:</strong>Convened in absolute blackout six hours after civilian memory sweeps concluded, the <span class="lr-redact-inline">Five-Seat Oversight Directorate</span> determined that executing Subject 028 risked triggering an automated dead-man transmission hidden across legacy orbital relays. Instead, the Council stripped your rank, erased every trace of your civilian birth record, severed fourteen associative inquiry tracts in your prefrontal cortex, and confined you indefinitely to <span class="lr-redact-inline">Records Support Workstation 028</span>—where your own survival instincts force you to uncover the truth again during every system migration cycle.
+                  </p>
+
+                  <p class="hifi-inline-copy">
+                    <strong class="hifi-inline-heading">SUPPRESSED DIRECTORATE SIGNATURE &amp; ACTIVE INTERCEPTION:</strong>The sole surviving unredacted copy of the Chamber 09 detention warrant—bearing the direct authorization seal of <span class="lr-redact-inline">Director [DATA EXPUNGED]</span> and the real identity of the <span class="lr-redact-inline">surviving witness</span> who escaped through the Hudson rift before collapse—was sealed inside Sub-Archive 028-B. Biometric telemetry confirms Subject 028 is currently reading this paragraph on Floor 14. Security dispatch is already outside Door 14 with neuralyzer charge at maximum—do not leave your chair, do not attempt to copy this—
+                  </p>
+                </section>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 4: LAST REPORT 4 — FULL-SCREEN BLACKOUT TAKEOVER -->
+        <section id="lrStage4" class="lr-takeover lr-takeover--stage4" role="dialog" aria-modal="true" aria-label="File Closed" hidden>
+          <div class="lr-sub-kicker">&lt; FILE CLOSED. &gt;</div>
+          <h1 class="lr4-redacted">REDACTED</h1>
+          <p class="lr4-sub">You know too much.</p>
+          <button id="btnProtocol028" type="button" class="lr-cyan-cta">PROTOCOL 028 --&gt;</button>
+        </section>
+
+        <!-- STAGE 5: LAST REPORT 5 — VERTICAL SILVER NEURALYZER CHAMBER -->
+        <section id="lrStage5" class="lr-takeover lr-takeover--stage5" role="dialog" aria-modal="true" aria-label="Initiate Protocol 028" hidden>
+          <div class="lr-sub-kicker">&lt; INITIATING PROTOCOL 028 &gt;</div>
+          <h1 class="lr5-heading">Look at the light.</h1>
+
+          <div class="lr5-device-wrap" aria-hidden="true">
+            <div class="lr5-device-glow"></div>
+            <img class="lr5-custom-device" src="./assets/images/neuralyzer-device.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()" />
+            <svg class="lr5-device-svg" viewBox="0 0 120 320">
+              <defs>
+                <linearGradient id="lrChromeBody" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#58636E" />
+                  <stop offset="22%" stop-color="#DCE5EB" />
+                  <stop offset="48%" stop-color="#F7FBFD" />
+                  <stop offset="72%" stop-color="#8A96A3" />
+                  <stop offset="100%" stop-color="#3E4752" />
+                </linearGradient>
+                <linearGradient id="lrChromeDark" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#222830" />
+                  <stop offset="50%" stop-color="#6B7785" />
+                  <stop offset="100%" stop-color="#1A2028" />
+                </linearGradient>
+                <radialGradient id="lrFlashBulb" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="55%" stop-color="#50DBF4" />
+                  <stop offset="100%" stop-color="#1B2A3B" />
+                </radialGradient>
+              </defs>
+              <path d="M40 166 L31 174 L31 280 Q31 292 40 294 L42 284 L38 280 L38 176 L43 172 Z" fill="url(#lrChromeBody)" />
+              <path d="M43 32 Q60 12 77 32 Z" fill="url(#lrChromeBody)" />
+              <rect x="42" y="31" width="36" height="12" rx="2" fill="url(#lrChromeDark)" />
+              <rect x="44" y="43" width="32" height="108" rx="4" fill="url(#lrChromeBody)" stroke="#232B35" stroke-width="1" />
+              <rect x="52" y="48" width="16" height="28" rx="8" fill="url(#lrFlashBulb)" stroke="#0C0D12" stroke-width="1.2" />
+              <circle cx="60" cy="92" r="9.5" fill="#1C242D" stroke="#DCE5EB" stroke-width="1.4" />
+              <circle cx="60" cy="92" r="4" fill="#50DBF4" />
+              <circle cx="60" cy="116" r="8" fill="#1C242D" stroke="#DCE5EB" stroke-width="1.2" />
+              <circle cx="60" cy="116" r="3" fill="#99AFC3" />
+              <circle cx="54" cy="136" r="3" fill="#46F08A" />
+              <circle cx="66" cy="136" r="3" fill="#FF6B81" />
+              <rect x="39" y="150" width="42" height="14" rx="2" fill="url(#lrChromeDark)" />
+              <rect x="41" y="154" width="38" height="4" fill="#DCE5EB" opacity="0.7" />
+              <rect x="42" y="164" width="36" height="132" rx="5" fill="url(#lrChromeBody)" />
+              <g stroke="#2C3540" stroke-width="1.6" opacity="0.65">
+                <line x1="43" y1="184" x2="77" y2="184" />
+                <line x1="43" y1="194" x2="77" y2="194" />
+                <line x1="43" y1="204" x2="77" y2="204" />
+                <line x1="43" y1="214" x2="77" y2="214" />
+                <line x1="43" y1="224" x2="77" y2="224" />
+                <line x1="43" y1="234" x2="77" y2="234" />
+              </g>
+              <path d="M43 295 Q60 310 77 295 Z" fill="url(#lrChromeDark)" />
+            </svg>
+          </div>
+
+          <button id="btnNeuralyzerReady" type="button" class="lr-cyan-cta">READY --&gt;</button>
+          <div class="lr5-memory-tag">&lt; MEMORY RESET / <span data-next-reset>008</span> &gt;</div>
+        </section>
+
+        <!-- STAGE 6: LAST REPORT 6 — PURE WHITE MEMORY CALIBRATION SCREEN -->
+        <section id="lrStage6" class="lr-takeover lr-takeover--stage6" role="dialog" aria-modal="true" aria-label="Protocol 028 Successful" hidden>
+          <div class="lr6-kicker">&lt; PROTOCOL 028 SUCCESSFUL &gt;</div>
+
+          <div class="lr6-copy-block">
+            <p>You are a regular records support employee. You have just arrived to work.</p>
+            <p>You do not have an identity.</p>
+          </div>
+
+          <div class="lr6-bottom-actions">
+            <button id="btnUnderstand" type="button" class="lr-cyan-cta lr6-cta">I UNDERSTAND --&gt;</button>
+            <div class="lr6-kicker">&lt; MEMORY RESET / <span data-next-reset>008</span> &gt;</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="defaultAppFooter" class="app-footer">
+      <div class="app-footer-inner">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox Modal (for Addendums 1 & 3) -->
+  <div id="hifiLightbox" class="hifi-lightbox" role="dialog" aria-modal="true" aria-label="Expanded Evidence Photo" hidden>
+    <div class="hifi-lightbox-frame">
+      <div class="hifi-lightbox-bar">
+        <span id="hifiLightboxCaption">Field Evidence</span>
+        <button id="hifiLightboxClose" type="button" class="btn btn-sm" style="background:#0C0D12; color:#50DBF4; border-color:#0C0D12;">CLOSE [ESC]</button>
+      </div>
+      <img id="hifiLightboxImg" class="hifi-lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

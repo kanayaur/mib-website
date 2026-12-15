@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full" data-crt="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIB // Profile — Agent 028</title>
+  <meta name="description" content="Personnel record and display/accessibility preferences for Agent 028." />
+
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="profile">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12" />
+                <stop offset=".5" stop-color="#1B2A3B" />
+                <stop offset="1" stop-color="#0C0D12" />
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B" />
+                <stop offset=".65" stop-color="#0C0D12" />
+                <stop offset="1" stop-color="#050608" />
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track" />
+              <use href="#mib-track" transform="rotate(29 165 90)" />
+              <use href="#mib-track" transform="rotate(-29 165 90)" />
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="reports.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="profile.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="about.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
+        </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="index.html" class="mobile-nav-link">HOME</a>
+        <a href="reports.html" class="mobile-nav-link">REPORTS</a>
+        <a href="profile.html" class="mobile-nav-link is-active" aria-current="page">PROFILE</a>
+        <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      </nav>
+    </header>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="page-stack">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">PERSONNEL RECORD // TERMINAL 028</div>
+            <h1 class="page-title">AGENT 028</h1>
+          </div>
+          <button id="btnSignOut" type="button" class="btn btn-sm">SIGN OUT</button>
+        </div>
+
+        <section class="notice-banner" aria-label="Identity Directive">
+          <p class="body-copy" style="font-size:0.9rem;">
+            <strong>DIRECTIVE:</strong> Your former identity is not needed. Do not attempt to recover personal records outside your assigned shift.
+          </p>
+          <span class="meta-label">STATUS: ON DUTY</span>
+        </section>
+
+        <div class="profile-grid">
+          <section class="panel" aria-label="Employee Identification">
+            <div style="width:140px;">
+              <div class="asset-slot asset-slot--square">
+                <div class="asset-slot-fallback">
+                  <svg viewBox="0 0 180 180" style="width:100%;height:100%" aria-hidden="true"><g stroke="var(--accent)" fill="none" stroke-width="1.5" stroke-opacity="0.75"><circle cx="90" cy="68" r="26" /><path d="M44 148 C50 112 130 112 136 148" /><rect x="20" y="20" width="140" height="140" stroke-opacity="0.25" /></g></svg>
+                  <span class="asset-slot-hint">profile-agent-028.jpg</span>
+                </div>
+                <img class="asset-slot-img" src="./assets/images/profile-agent-028.jpg" alt="Agent 028 Identification Portrait" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+              </div>
+            </div>
+
+            <div style="display:grid; gap:0.7rem; padding-top:0.4rem;">
+              <div><div class="meta-label">STAFF DESIGNATION</div><div style="font-weight:700;">AGENT 028</div></div>
+              <div><div class="meta-label">ASSIGNED ROLE</div><div>Records Support — Archive Classification</div></div>
+              <div><div class="meta-label">ACCESS CLEARANCE</div><div style="color:var(--accent); font-weight:600;">LEVEL 01</div></div>
+              <div><div class="meta-label">SUPERVISOR / DESK</div><div>Agent H // Terminal 028 (Battery Park HQ)</div></div>
+              <div><div class="meta-label">CURRENT SHIFT FILINGS</div><div id="profileFilingsCount">0 / 2 Completed</div></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Terminal Display and Accessibility Settings">
+            <div>
+              <div class="eyebrow">TERMINAL PREFERENCES</div>
+              <h2 class="section-title" style="margin-top:0.25rem;">INTERFACE SETTINGS</h2>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Display Palette</div>
+                <p class="muted-copy" style="font-size:0.84rem;">Switch between Dark Terminal and Clinical Pale-Ice Dossier (Light Mode).</p>
+              </div>
+              <button id="toggleTheme" type="button" class="btn btn-sm">DARK TERMINAL</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Motion Preference</div>
+                <p class="muted-copy" style="font-size:0.84rem;">Disables radar sweep, scroll-glitches, and swaps the bright Neuralyzer flash for a calm fade.</p>
+              </div>
+              <button id="toggleMotion" type="button" class="btn btn-sm">FULL MOTION</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">CRT Scanline Overlay</div>
+                <p class="muted-copy" style="font-size:0.84rem;">Adds subtle horizontal monitor scanlines across the terminal display.</p>
+              </div>
+              <button id="toggleCrt" type="button" class="btn btn-sm">OFF</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Terminal Audio Feedback</div>
+                <p class="muted-copy" style="font-size:0.84rem;">Enables subtle synthesized interface clicks and Protocol 028 audio cues.</p>
+              </div>
+              <button id="toggleSfx" type="button" class="btn btn-sm">MUTED</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="locked-record-grid" aria-label="Restricted Personnel Files">
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="eyebrow">STAFF DIRECTORY</span>
+              <span class="meta-label" style="color:var(--danger);">LEVEL 02+</span>
+            </div>
+            <p class="muted-copy" style="font-size:0.86rem;">
+              Partial access only. Supervisor contact: <strong>Agent H</strong>. Full field roster requires Clearance Level 02 or higher.
+            </p>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="eyebrow">SERVICE HISTORY</span>
+              <span class="meta-label" style="color:var(--danger);">ACCESS DENIED</span>
+            </div>
+            <p class="muted-copy" style="font-size:0.86rem;">
+              Prior service records for Agent 028 are sealed by Internal Security Directorate.
+            </p>
+            <div id="profileLoopClue" class="meta-label" style="color:var(--accent); padding-top:0.35rem; border-top:1px solid var(--border-subtle);" hidden>
+              [SYNC FRAGMENT // PROTOCOL 028 CYCLES LOGGED: <span id="profileResetCount">08</span>]
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

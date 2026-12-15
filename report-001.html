@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full" data-crt="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIB // Case Report #001 — Edgar the Bug</title>
+  <meta name="description" content="Case Report #001: 1997 Flushing Meadows Bug incursion and Arquillian Galaxy recovery." />
+
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="report" data-report-id="001">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12" />
+                <stop offset=".5" stop-color="#1B2A3B" />
+                <stop offset="1" stop-color="#0C0D12" />
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B" />
+                <stop offset=".65" stop-color="#0C0D12" />
+                <stop offset="1" stop-color="#050608" />
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track" />
+              <use href="#mib-track" transform="rotate(29 165 90)" />
+              <use href="#mib-track" transform="rotate(-29 165 90)" />
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="reports.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="profile.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="about.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
+        </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="index.html" class="mobile-nav-link">HOME</a>
+        <a href="reports.html" class="mobile-nav-link is-active" aria-current="page">REPORTS</a>
+        <a href="profile.html" class="mobile-nav-link">PROFILE</a>
+        <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      </nav>
+    </header>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="hifi-page-wrap">
+        <nav class="hifi-breadcrumb" aria-label="Breadcrumb">
+          <a href="reports.html" class="hifi-breadcrumb-link">REPORTS</a>
+          <span class="hifi-breadcrumb-sep" aria-hidden="true">&gt; &gt;</span>
+          <span class="hifi-breadcrumb-current">CASE #001</span>
+        </nav>
+
+        <div id="hifiReviewBackdrop" class="hifi-review-backdrop" hidden></div>
+
+        <div id="hifiReportStage" class="hifi-report-stage">
+          <div class="hifi-report-col">
+            <article class="hifi-report-doc">
+              <span class="frame-glow-line frame-glow-line--top" aria-hidden="true"></span>
+              <span class="frame-glow-line frame-glow-line--bottom" aria-hidden="true"></span>
+              <h1 class="hifi-report-title">CASE REPORT #001</h1>
+
+              <div class="hifi-meta-stack">
+                <div class="hifi-meta-row">
+                  <span class="hifi-meta-key">LOCATION OF INCIDENT</span>
+                  <span class="hifi-meta-val">NEW YORK, MANHATTAN / QUEENS</span>
+                </div>
+                <div class="hifi-meta-row">
+                  <span class="hifi-meta-key">DATE, TIME</span>
+                  <span class="hifi-meta-val">WEDNESDAY, 02 JULY 1997, 10:14 P.M.</span>
+                </div>
+              </div>
+
+              <p class="hifi-inline-copy">
+                <strong class="hifi-inline-heading">CURRENT CONTAINMENT PROCEDURE:</strong>Threat neutralized on site at Flushing Meadows–Corona Park by Agents K and J. Civilian witness radius subjected to wide-aperture neuralyzer discharge; media cover story logged as a high-altitude meteorite fragment.
+              </p>
+
+              <p class="hifi-inline-copy">
+                <strong class="hifi-inline-heading">DESCRIPTION:</strong>At 22:14 EST, an unregistered Bug-class interceptor breached Earth atmosphere and impacted agricultural land in upstate New York. The occupant eliminated local resident Edgar and assumed his epidermis as a decaying biological disguise. Subsequent tracking confirmed the entity entered Manhattan in search of the Arquillian Galaxy—a sub-atomic stellar system entrusted to Prince Rosenberg. Following an altercation at the New York State Pavilion observation towers, the subject attempted off-world extraction via a disguised exhibition craft before being terminated by field personnel.
+              </p>
+
+              <div class="hifi-addendum-stack" aria-label="Supporting Addendums">
+                <section class="hifi-addendum">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="false">
+                    &lt; OPEN ADDENDUM &gt;
+                  </button>
+                  <div class="hifi-addendum-body" hidden>
+                    <div class="hifi-media-split">
+                      <div class="hifi-photo-col">
+                        <figure class="hifi-photo-frame" style="margin:0;">
+                          <div class="hifi-photo-media">
+                            <img src="./assets/images/case-001-evidence.jpg" alt="Agents K and J conducting civilian neuralyzer sweep after Flushing Meadows incident" loading="lazy" />
+                            <button type="button" class="hifi-photo-icon hifi-photo-icon--info" aria-label="Toggle photo metadata" aria-expanded="false" title="Photo details">i</button>
+                            <button type="button" class="hifi-photo-icon hifi-photo-icon--expand" aria-label="Expand photo fullscreen" title="Expand photo">⤢</button>
+                            <div class="hifi-photo-tooltip" hidden>
+                              <strong>CAPTURE LOG // FLUSHING MEADOWS</strong><br />
+                              First agent encounter with now identified species, Edgar the Bug (02:41 EST). Civilian witness radius cleared prior to dawn.
+                            </div>
+                          </div>
+                          <figcaption class="hifi-photo-caption">Still from Flushing Meadows Sweep</figcaption>
+                        </figure>
+                      </div>
+                      <div class="hifi-media-text">
+                        <p class="hifi-inline-copy">
+                          Structural telemetry confirmed the northern tower disc detached under live plasma thrust before colliding with the Unisphere monument. Recovery crews cleared all chitinous debris and residual propulsion scorch marks prior to 06:00 EST.
+                        </p>
+                        <p class="hifi-inline-copy">
+                          The Arquillian battlecruiser holding orbit above Earth stood down immediately upon confirmation that the Galaxy had been secured in MIB custody.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom" hidden>
+                    &lt; CLOSE ADDENDUM &gt;
+                  </button>
+                </section>
+
+                <!-- Addendum 02: Recorded Transcription (Straddling Cyan Badge + Steel-Blue #99AFC3 Sensor Box) -->
+                <section class="hifi-addendum">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="false">
+                    &lt; OPEN ADDENDUM &gt;
+                  </button>
+                  <div class="hifi-addendum-body" hidden>
+                    <div class="hifi-inner-card">
+                      <span class="hifi-card-badge">RECORDED TRANSCRIPTION</span>
+                      <p class="hifi-inline-copy">
+                        Recovered perimeter audio captured from Sensor 15 during the unauthorized abduction of City Morgue medical examiner Dr. Laurel Weaver and recovery of the Arquillian courier feline prior to the Queens pursuit.
+                      </p>
+                      <div class="hifi-sensor-outer">
+                        <div class="hifi-sensor-fill">
+                          <div class="hifi-sensor-title">SENSOR 15 - JULY 2</div>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[22:25:13]:</span>&lt;Heavy chitinous scraping against rear steel doors.&gt;</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[22:25:24]:</span>&lt;Dr. L. Weaver&gt; He is not human. The cranial cavity opened on its own.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[22:25:30]:</span>&lt;Subject (Edgar)&gt; Give me sugar. In water. More.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[22:25:36]:</span>&lt;Agent K&gt; Hold perimeter at the Queens bridge. Do not let that bug reach the towers.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[22:25:44]:</span>&lt;Agent J&gt; Too late—he already took the cat and the coroner.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom" hidden>
+                    &lt; CLOSE ADDENDUM &gt;
+                  </button>
+                </section>
+
+                <section class="hifi-addendum">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="false">
+                    &lt; OPEN ADDENDUM &gt;
+                  </button>
+                  <div class="hifi-addendum-body" hidden>
+                    <div class="hifi-inner-card">
+                      <span class="hifi-card-badge">ARCHIVAL CLOSURE NOTE</span>
+                      <p class="hifi-inline-copy">
+                        All civilian witnesses, including City Morgue personnel and Flushing Meadows security staff, have been processed. No residual galactic diplomatic penalty was issued by the Arquillian Council.
+                      </p>
+                      <p class="hifi-inline-copy">
+                        Status verified closed by Division Command. File requires standard archival classification only—no active field response or ongoing urgency remains.
+                      </p>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom" hidden>
+                    &lt; CLOSE ADDENDUM &gt;
+                  </button>
+                </section>
+              </div>
+
+              <div class="hifi-end-report">&lt; END REPORT &gt;</div>
+            </article>
+          </div>
+
+          <aside class="hifi-review-rail" aria-label="Report Review Panel">
+            <div id="hifiMinimizedDock" class="hifi-minimized-dock">
+              <div class="hifi-review-controls">
+                <button id="btnMiniDash" type="button" class="hifi-ctrl-btn" aria-label="Reopen Report Review">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="2.2" fill="currentColor" /></svg>
+                </button>
+                <button id="btnMiniRestore" type="button" class="hifi-ctrl-btn" aria-label="Expand Report Review">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <polygon points="2,2 8.5,2 2,8.5" fill="currentColor" />
+                    <polygon points="12,12 5.5,12 12,5.5" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+              <div class="hifi-minimized-title">REPORT<br />REVIEW</div>
+            </div>
+
+            <div class="hifi-review-panel">
+              <div class="hifi-review-controls">
+                <button id="btnReviewMinimize" type="button" class="hifi-ctrl-btn" aria-label="Minimize Report Review" title="Minimize">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="2.2" fill="currentColor" /></svg>
+                </button>
+                <button id="btnReviewExpand" type="button" class="hifi-ctrl-btn" aria-label="Expand Report Review Focus View" title="Expand focus view">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <polygon points="2,2 8.5,2 2,8.5" fill="currentColor" />
+                    <polygon points="12,12 5.5,12 12,5.5" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="hifi-review-heading-wrap">
+                <h2 class="hifi-review-heading">REPORT<br />REVIEW</h2>
+                <span id="reviewStatusBadge" class="hifi-review-status">PENDING</span>
+              </div>
+
+              <form
+                id="reviewForm"
+                class="hifi-review-form"
+                data-report-id="001"
+                data-report-code="CASE REPORT #001"
+                data-answer-category="Alien Encounter"
+                data-answer-urgency="None"
+                data-answer-next="No Further Action"
+              >
+                <div>
+                  <label class="hifi-field-label" for="selectCategory">CATEGORY</label>
+                  <div class="hifi-select-wrap">
+                    <select id="selectCategory" class="hifi-select" required>
+                      <option value="">CATEGORY</option>
+                      <option value="Alien Encounter">ALIEN ENCOUNTER</option>
+                      <option value="Anomalous Site / Artifact">ANOMALOUS SITE / ARTIFACT</option>
+                      <option value="Memory / Veil Breach">MEMORY / VEIL BREACH</option>
+                      <option value="Unclassified Threat">UNCLASSIFIED THREAT</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="hifi-field-label" for="selectUrgency">URGENCY</label>
+                  <div class="hifi-select-wrap">
+                    <select id="selectUrgency" class="hifi-select" required>
+                      <option value="">CHOICE</option>
+                      <option value="None">NONE</option>
+                      <option value="Low — Monitor">LOW — MONITOR</option>
+                      <option value="High — Active Containment">HIGH — ACTIVE CONTAINMENT</option>
+                      <option value="Critical — Omega Protocol">CRITICAL — OMEGA PROTOCOL</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="hifi-field-label" for="selectNextSteps">NEXT STEPS</label>
+                  <div class="hifi-select-wrap">
+                    <select id="selectNextSteps" class="hifi-select" required>
+                      <option value="">CHOICE</option>
+                      <option value="No Further Action">NO FURTHER ACTION</option>
+                      <option value="Deploy Neuralyzer Sweep">DEPLOY NEURALYZER SWEEP</option>
+                      <option value="Establish Containment Perimeter">ESTABLISH CONTAINMENT PERIMETER</option>
+                      <option value="Escalate to Level 05+">ESCALATE TO LEVEL 05+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="hifi-field-label" for="reviewNotes">NOTES (OPTIONAL)</label>
+                  <textarea id="reviewNotes" class="hifi-textarea" placeholder="Add archival observation..."></textarea>
+                </div>
+
+                <button id="reviewSubmitBtn" type="submit" class="hifi-submit-btn">SUBMIT REVIEW</button>
+
+                <div id="reviewFeedback" class="review-feedback is-hidden"></div>
+
+                <div id="supervisorHelpBox" class="hifi-help-box" hidden>
+                  <strong>Supervisor’s note:</strong><br />
+                  Pick the ALIEN ENCOUNTER category, NONE for urgency, and NO FURTHER ACTION for next steps.
+                </div>
+
+                <button id="btnHelpToggle" type="button" class="hifi-help-trigger">&lt; NEED HELP &gt;</button>
+              </form>
+
+              <div class="hifi-review-pagination" aria-label="Report index">
+                <span>1</span>
+                <span id="hifiPageTotal" class="hifi-page-total">/2</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer hifi-report-footer-line">
+      <div class="app-footer-inner" style="justify-content:center;">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="hifiLightbox" class="hifi-lightbox" role="dialog" aria-modal="true" aria-label="Expanded Field Evidence" hidden>
+    <div class="hifi-lightbox-frame">
+      <div class="hifi-lightbox-bar">
+        <span id="hifiLightboxCaption">Still from Flushing Meadows Sweep</span>
+        <button id="hifiLightboxClose" type="button" class="text-btn" style="color:#0C0D12; font-weight:700;">CLOSE [ESC]</button>
+      </div>
+      <img id="hifiLightboxImg" class="hifi-lightbox-img" src="./assets/images/case-001-evidence.jpg" alt="Expanded field evidence" />
+    </div>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

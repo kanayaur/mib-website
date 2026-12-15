@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full" data-crt="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIB // Case Report #002 — Amoni-Ram</title>
+  <meta name="description" content="Case Report #002: Extradimensional desert metropolis Amoni-Ram and brass automata." />
+
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="report" data-report-id="002">
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12" />
+                <stop offset=".5" stop-color="#1B2A3B" />
+                <stop offset="1" stop-color="#0C0D12" />
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B" />
+                <stop offset=".65" stop-color="#0C0D12" />
+                <stop offset="1" stop-color="#050608" />
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track" />
+              <use href="#mib-track" transform="rotate(29 165 90)" />
+              <use href="#mib-track" transform="rotate(-29 165 90)" />
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track" /></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="reports.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="profile.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="about.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
+        </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="index.html" class="mobile-nav-link">HOME</a>
+        <a href="reports.html" class="mobile-nav-link is-active" aria-current="page">REPORTS</a>
+        <a href="profile.html" class="mobile-nav-link">PROFILE</a>
+        <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      </nav>
+    </header>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="hifi-page-wrap">
+        <nav class="hifi-breadcrumb" aria-label="Breadcrumb">
+          <a href="reports.html" class="hifi-breadcrumb-link">REPORTS</a>
+          <span class="hifi-breadcrumb-sep" aria-hidden="true">&gt; &gt;</span>
+          <span class="hifi-breadcrumb-current">CASE #002</span>
+        </nav>
+
+        <div id="hifiReviewBackdrop" class="hifi-review-backdrop" hidden></div>
+
+        <div id="hifiReportStage" class="hifi-report-stage">
+          <div class="hifi-report-col">
+            <article class="hifi-report-doc">
+              <span class="frame-glow-line frame-glow-line--top" aria-hidden="true"></span>
+              <span class="frame-glow-line frame-glow-line--bottom" aria-hidden="true"></span>
+              <h1 class="hifi-report-title">CASE REPORT #002</h1>
+
+              <div class="hifi-meta-stack">
+                <div class="hifi-meta-row">
+                  <span class="hifi-meta-key">LOCATION OF INCIDENT</span>
+                  <span class="hifi-meta-val">RUB' AL KHALI, ARABIAN DESERT</span>
+                </div>
+                <div class="hifi-meta-row">
+                  <span class="hifi-meta-key">DATE, TIME</span>
+                  <span class="hifi-meta-val">ACTIVE LOG // ~2400 BCE ORIGIN</span>
+                </div>
+              </div>
+
+              <p class="hifi-inline-copy">
+                <strong class="hifi-inline-heading">CURRENT CONTAINMENT PROCEDURE:</strong>Active spatial-displacement quarantine. Following the unauthorized relocation event during third-expedition contact, orbital satellites are unable to re-acquire stable thermal coordinates. All records remain restricted from external planetary coalitions pending senior council review.
+              </p>
+
+              <p class="hifi-inline-copy">
+                <strong class="hifi-inline-heading">DESCRIPTION:</strong>Case #002 designates an extradimensional reality pocket originally anchored beneath the southern Arabian Desert, accessible only to personnel carrying prior geographic knowledge of the site. Deep-ground sonar and reconnaissance by Team MAGELLAN revealed an intact Bronze-Age metropolis carbon-dated to ~2400 BCE, featuring half-kilometer metallic spires, non-terrestrial vacuum-tube infrastructure, and subterranean reactor cores resembling modern fission assemblies. While no biological organisms persist inside the city, autonomous brass constructs designated ENTITY-001-A patrol its conduit networks. Chief construct ENTITY-001-A1 identified the metropolis as Amoni-Ram, capital of a pre-historic mechanical civilization.
+              </p>
+
+              <div class="hifi-addendum-stack" aria-label="Supporting Addendums">
+                <section class="hifi-addendum">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="false">
+                    &lt; OPEN ADDENDUM &gt;
+                  </button>
+                  <div class="hifi-addendum-body" hidden>
+                    <div class="hifi-media-split">
+                      <div class="hifi-photo-col">
+                        <figure class="hifi-photo-frame" style="margin:0;">
+                          <div class="hifi-photo-media">
+                            <div class="asset-slot" style="aspect-ratio:16/10; height:100%;">
+                              <div class="asset-slot-fallback">
+                                <svg viewBox="0 0 320 180" style="width:100%;height:100%" aria-hidden="true"><g stroke="var(--accent)" fill="none" stroke-width="1.25" stroke-opacity="0.75"><path d="M24 136 Q95 120 160 132 T296 128" stroke-opacity="0.4" /><rect x="78" y="76" width="24" height="58" /><rect x="112" y="54" width="28" height="80" /><polygon points="160,30 188,68 188,134 132,134 132,68" stroke-width="1.5" /><rect x="198" y="64" width="26" height="70" /><circle cx="160" cy="84" r="11" /></g></svg>
+                                <span class="asset-slot-hint">assets/images/case-002-evidence.jpg</span>
+                              </div>
+                              <img class="asset-slot-img" src="./assets/images/case-002-evidence.jpg" alt="Sub-surface optical capture of Amoni-Ram central brass spire" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()" />
+                            </div>
+                            <button type="button" class="hifi-photo-icon hifi-photo-icon--info" aria-label="Toggle photo metadata" aria-expanded="false" title="Photo details">i</button>
+                            <button type="button" class="hifi-photo-icon hifi-photo-icon--expand" aria-label="Expand photo fullscreen" title="Expand photo">⤢</button>
+                            <div class="hifi-photo-tooltip" hidden>
+                              <strong>SONAR CAPTURE // EXPEDITION MAGELLAN</strong><br />
+                              Central brass spire depth -140m beneath Rub' al Khali dunes prior to phase-shift relocation event.
+                            </div>
+                          </div>
+                          <figcaption class="hifi-photo-caption">Central Temple Spire — Amoni-Ram</figcaption>
+                        </figure>
+                      </div>
+                      <div class="hifi-media-text">
+                        <p class="hifi-inline-copy">
+                          Interior bas-reliefs combine proto-Arabic glyphs with schematic diagrams of non-terrestrial star drives. Metallurgy tests on recovered conduit shavings returned copper-beryllium alloys inconsistent with any known terrestrial Bronze-Age furnace.
+                        </p>
+                        <p class="hifi-inline-copy">
+                          Subterranean power cores remain dormant, yet electromagnetic sensors logged rhythmic sub-audible pulses every 42 seconds during MAGELLAN descent.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom" hidden>
+                    &lt; CLOSE ADDENDUM &gt;
+                  </button>
+                </section>
+
+                <section class="hifi-addendum">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="false">
+                    &lt; OPEN ADDENDUM &gt;
+                  </button>
+                  <div class="hifi-addendum-body" hidden>
+                    <div class="hifi-inner-card">
+                      <span class="hifi-card-badge">RECORDED TRANSCRIPTION</span>
+                      <p class="hifi-inline-copy">
+                        Helmet audio recovered from Team MAGELLAN inside the central conduit chamber seconds prior to full spatial displacement of the metropolis.
+                      </p>
+                      <div class="hifi-sensor-outer">
+                        <div class="hifi-sensor-fill">
+                          <div class="hifi-sensor-title">MAGELLAN HELMET FEED - CENTRAL CONDUIT</div>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[14:08:11]:</span>&lt;MAGELLAN-4&gt; Hold fire. Something is moving inside the wall pipes.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[14:08:19]:</span>&lt;MAGELLAN-1&gt; Command, a brass horseshoe-crab construct just climbed onto Four’s forearm.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[14:08:27]:</span>&lt;ENTITY-001-A1&gt; THE GREAT GRAND CITY OF AMONI-RAM WELCOMES ITS ARCHIVISTS.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[14:08:38]:</span>&lt;COMMAND&gt; Do not engage. Extract immediately and seal the sand ingress.</p>
+                          <p class="hifi-sensor-line"><span class="hifi-sensor-time">[14:09:02]:</span>&lt;MAGELLAN-1&gt; Negative—the desert horizon just shifted. The entire city is folding out of phase.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom" hidden>
+                    &lt; CLOSE ADDENDUM &gt;
+                  </button>
+                </section>
+
+                <section class="hifi-addendum">
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--top" aria-expanded="false">
+                    &lt; OPEN ADDENDUM &gt;
+                  </button>
+                  <div class="hifi-addendum-body" hidden>
+                    <div class="hifi-inner-card">
+                      <span class="hifi-card-badge">INTERNAL ESCALATION MEMO</span>
+                      <p class="hifi-inline-copy">
+                        Two senior parahistory consultants attached to the desert outpost vanished alongside the city during the phase-shift event. Ground teams recovered only scorched glass across a four-kilometer radius.
+                      </p>
+                      <p class="hifi-inline-copy">
+                        Because Amoni-Ram represents an uncontained ancient site with active spatial-relocation capability, Records Support must flag this file for high-priority active containment and immediate Level 05+ escalation.
+                      </p>
+                    </div>
+                  </div>
+                  <button type="button" class="hifi-addendum-bar hifi-addendum-bar--bottom" hidden>
+                    &lt; CLOSE ADDENDUM &gt;
+                  </button>
+                </section>
+              </div>
+
+              <div class="hifi-end-report">&lt; END REPORT &gt;</div>
+            </article>
+          </div>
+
+          <aside class="hifi-review-rail" aria-label="Report Review Panel">
+            <div id="hifiMinimizedDock" class="hifi-minimized-dock">
+              <div class="hifi-review-controls">
+                <button id="btnMiniDash" type="button" class="hifi-ctrl-btn" aria-label="Reopen Report Review">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="2.2" fill="currentColor" /></svg>
+                </button>
+                <button id="btnMiniRestore" type="button" class="hifi-ctrl-btn" aria-label="Expand Report Review">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <polygon points="2,2 8.5,2 2,8.5" fill="currentColor" />
+                    <polygon points="12,12 5.5,12 12,5.5" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+              <div class="hifi-minimized-title">REPORT<br />REVIEW</div>
+            </div>
+
+            <div class="hifi-review-panel">
+              <div class="hifi-review-controls">
+                <button id="btnReviewMinimize" type="button" class="hifi-ctrl-btn" aria-label="Minimize Report Review" title="Minimize">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="2.2" fill="currentColor" /></svg>
+                </button>
+                <button id="btnReviewExpand" type="button" class="hifi-ctrl-btn" aria-label="Expand Report Review Focus View" title="Expand focus view">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <polygon points="2,2 8.5,2 2,8.5" fill="currentColor" />
+                    <polygon points="12,12 5.5,12 12,5.5" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="hifi-review-heading-wrap">
+                <h2 class="hifi-review-heading">REPORT<br />REVIEW</h2>
+                <span id="reviewStatusBadge" class="hifi-review-status">PENDING</span>
+              </div>
+
+              <form
+                id="reviewForm"
+                class="hifi-review-form"
+                data-report-id="002"
+                data-report-code="CASE REPORT #002"
+                data-answer-category="Anomalous Site / Artifact"
+                data-answer-urgency="High — Active Containment"
+                data-answer-next="Escalate to Level 05+"
+              >
+                <div>
+                  <label class="hifi-field-label" for="selectCategory">CATEGORY</label>
+                  <div class="hifi-select-wrap">
+                    <select id="selectCategory" class="hifi-select" required>
+                      <option value="">CATEGORY</option>
+                      <option value="Alien Encounter">ALIEN ENCOUNTER</option>
+                      <option value="Anomalous Site / Artifact">ANOMALOUS SITE / ARTIFACT</option>
+                      <option value="Memory / Veil Breach">MEMORY / VEIL BREACH</option>
+                      <option value="Unclassified Threat">UNCLASSIFIED THREAT</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="hifi-field-label" for="selectUrgency">URGENCY</label>
+                  <div class="hifi-select-wrap">
+                    <select id="selectUrgency" class="hifi-select" required>
+                      <option value="">CHOICE</option>
+                      <option value="None">NONE</option>
+                      <option value="Low — Monitor">LOW — MONITOR</option>
+                      <option value="High — Active Containment">HIGH — ACTIVE CONTAINMENT</option>
+                      <option value="Critical — Omega Protocol">CRITICAL — OMEGA PROTOCOL</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="hifi-field-label" for="selectNextSteps">NEXT STEPS</label>
+                  <div class="hifi-select-wrap">
+                    <select id="selectNextSteps" class="hifi-select" required>
+                      <option value="">CHOICE</option>
+                      <option value="No Further Action">NO FURTHER ACTION</option>
+                      <option value="Deploy Neuralyzer Sweep">DEPLOY NEURALYZER SWEEP</option>
+                      <option value="Establish Containment Perimeter">ESTABLISH CONTAINMENT PERIMETER</option>
+                      <option value="Escalate to Level 05+">ESCALATE TO LEVEL 05+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="hifi-field-label" for="reviewNotes">NOTES (OPTIONAL)</label>
+                  <textarea id="reviewNotes" class="hifi-textarea" placeholder="Add archival observation..."></textarea>
+                </div>
+
+                <button id="reviewSubmitBtn" type="submit" class="hifi-submit-btn">SUBMIT REVIEW</button>
+
+                <div id="reviewFeedback" class="review-feedback is-hidden"></div>
+
+                <div id="supervisorHelpBox" class="hifi-help-box" hidden>
+                  <strong>Supervisor’s note:</strong><br />
+                  Pick ANOMALOUS SITE / ARTIFACT, HIGH — ACTIVE CONTAINMENT for urgency, and ESCALATE TO LEVEL 05+ for next steps.
+                </div>
+
+                <button id="btnHelpToggle" type="button" class="hifi-help-trigger">&lt; NEED HELP &gt;</button>
+              </form>
+
+              <div class="hifi-review-pagination" aria-label="Report index">
+                <span>2</span>
+                <span id="hifiPageTotal" class="hifi-page-total">/2</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer hifi-report-footer-line">
+      <div class="app-footer-inner" style="justify-content:center;">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="hifiLightbox" class="hifi-lightbox" role="dialog" aria-modal="true" aria-label="Expanded Field Evidence" hidden>
+    <div class="hifi-lightbox-frame">
+      <div class="hifi-lightbox-bar">
+        <span id="hifiLightboxCaption">Central Temple Spire — Amoni-Ram</span>
+        <button id="hifiLightboxClose" type="button" class="text-btn" style="color:#0C0D12; font-weight:700;">CLOSE [ESC]</button>
+      </div>
+      <img id="hifiLightboxImg" class="hifi-lightbox-img" src="./assets/images/case-002-evidence.jpg" alt="Expanded field evidence" />
+    </div>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

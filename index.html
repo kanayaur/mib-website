@@ -1,145 +1,345 @@
 <!DOCTYPE html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101313">
+<html lang="en" data-theme="dark" data-motion="full" data-crt="on"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIB // Terminal 028 — Home</title>
+  <meta name="description" content="Men in Black internal archive home terminal for Agent 028.">
 
-<head>
-    <title>Exercise 8</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('mib_terminal_028_state_v2') || '{}').settings;
+      if (s) {
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.motion) document.documentElement.dataset.motion = s.motion;
+        if (s.crt) document.documentElement.dataset.crt = s.crt;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="index_files/css2_5T8k.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer="defer"></script>
 </head>
+<body data-page="home">
+  <div class="crt-overlay" aria-hidden="true"></div>
 
-<body>
-    <header>
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="index.html" aria-label="MIB home">
+  <div id="onboardingOverlay" class="onboarding-overlay is-hidden" role="dialog" aria-modal="true" aria-label="MIB Terminal Authentication">
+    <div class="onboarding-frame">
+      <div class="onboarding-meta-bar">
+        <span id="onboardingTopTag">&lt; CHECKING CONNECTION &gt;</span>
+        <button id="btnSkipOnboarding" type="button" class="text-btn">SKIP [ESC]</button>
+      </div>
 
-                <!-- icon mark help me -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true"
-                    focusable="false">
-                    <defs>
-                        <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                            <stop stop-color="#d9e9eb" />
-                            <stop offset=".5" stop-color="#6f858c" />
-                            <stop offset="1" stop-color="#d9e9eb" />
-                        </linearGradient>
-                        <radialGradient id="orb">
-                            <stop stop-color="#eef8f8" />
-                            <stop offset=".7" stop-color="#b5c9ce" />
-                            <stop offset="1" stop-color="#72878c" />
-                        </radialGradient>
-                        <path id="track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90" />
-                    </defs>
-                    <g fill="none" stroke="url(#ring)" stroke-width="1.6">
-                        <use href="#track" />
-                        <use href="#track" transform="rotate(29 165 90)" />
-                        <use href="#track" transform="rotate(-29 165 90)" />
-                    </g>
-                    <g transform="rotate(0 165 90)" fill="url(#orb)">
-                        <circle r="7">
-                            <animateMotion dur="7s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                        <circle r="7">
-                            <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                    </g>
-                    <g transform="rotate(29 165 90)" fill="url(#orb)">
-                        <circle r="7">
-                            <animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                        <circle r="7">
-                            <animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                    </g>
-                    <g transform="rotate(-29 165 90)" fill="url(#orb)">
-                        <circle r="7">
-                            <animateMotion dur="9s" begin="-2s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                        <circle r="7">
-                            <animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite">
-                                <mpath href="#track" />
-                            </animateMotion>
-                        </circle>
-                    </g>
-                </svg>
-                MIB
-            </a>
-            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-controls="main-menu"
-                aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-list" id="main-menu">
-                <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li class="dropdown">
-                    <button class="dropbtn" type="button" aria-expanded="false" aria-controls="services-menu"> Divisions
-                        <span class="chevron" aria-hidden="true">⌄</span>
-                    </button>
-                    <ul class="dropdown-content" id="services-menu">
-                        <li><a href="memory.html">Memory</a></li>
-                        <li><a href="mental.html">Mental</a></li>
-                        <li><a href="physical.html">Physical</a></li>
-                        <li><a href="invasion.html">Invasion</a></li>
-                    </ul>
-                </li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
+      <div class="onboarding-stage">
+        <!-- Boot Loader -->
+        <div id="onboardStepBoot" style="display:flex; flex-direction:column; align-items:center; gap:1.25rem;">
+          <div class="boot-wordmark" aria-label="Men in Black">
+            <span class="boot-char">M</span><span class="boot-char">E</span><span class="boot-char">N</span><span class="boot-char">&nbsp;</span><span class="boot-char">I</span><span class="boot-char">N</span><span class="boot-char">&nbsp;</span><span class="boot-char">B</span><span class="boot-char">L</span><span class="boot-char">A</span><span class="boot-char">C</span><span class="boot-char">K</span>
+          </div>
+          <p class="meta-label" style="color:#99AFC3;">RESTRICTED ACCESS // CONNECTING TO ARCHIVE NODE</p>
+        </div>
+
+        <!-- Sign In -->
+        <div id="onboardStepSignIn" hidden="" style="display:flex; flex-direction:column; align-items:center; gap:1.1rem; width:100%;">
+          <div class="eyebrow" style="color:#50DBF4;">INTERNAL TERMINAL AUTHENTICATION</div>
+          <h2 class="page-title" style="color:#ECFEFE;">SIGN IN</h2>
+          <form id="mibSignInForm" class="signin-form">
+            <div class="field-group">
+              <label class="field-label" for="staffNumberInput">STAFF NUMBER</label>
+              <input id="staffNumberInput" class="terminal-input" type="text" value="028" readonly="readonly">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="accessCodeInput">ACCESS CODE</label>
+              <input id="accessCodeInput" class="terminal-input" type="password" value="••••••••••" readonly="readonly">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.35rem;">SIGN IN +</button>
+          </form>
+        </div>
+
+        <!-- Retinal Scan -->
+        <div id="onboardStepScan" hidden="" style="display:flex; flex-direction:column; align-items:center; gap:1.2rem;">
+          <div class="retinal-scanner" aria-hidden="true">
+            <svg width="78" height="78" viewBox="0 0 80 80" fill="none" style="color:#50DBF4;">
+              <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+              <circle cx="40" cy="40" r="18" stroke="currentColor" stroke-width="1.5"></circle>
+              <circle cx="40" cy="40" r="6" fill="currentColor"></circle>
+            </svg>
+            <div class="retinal-beam"></div>
+          </div>
+          <div class="eyebrow" style="color:#50DBF4;">RETINAL SCAN IN PROGRESS</div>
+          <p class="meta-label" style="color:#99AFC3;">VERIFYING AGENT 028 BIOMETRIC SIGNATURE...</p>
+        </div>
+
+        <!-- Access Granted -->
+        <div id="onboardStepGranted" hidden="" style="display:flex; flex-direction:column; align-items:center; gap:1rem;">
+          <div class="eyebrow" style="color:#50DBF4;">CLEARANCE LEVEL 01 VERIFIED</div>
+          <h2 class="page-title" style="color:#ECFEFE;">ACCESS GRANTED</h2>
+          <p class="meta-label" style="color:#99AFC3;">ROUTING TO TERMINAL 028 WORKSPACE...</p>
+        </div>
+      </div>
+
+      <div class="onboarding-footer">
+        <span>&lt; KEEP THIS TERMINAL PRIVATE &gt;</span>
+        <span>NEW YORK // SECTOR 01</span>
+      </div>
+      <div class="boot-progress-track" aria-hidden="true">
+        <div id="bootProgressFill" class="boot-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="http://127.0.0.1:5500/mib-website/index.html" class="brand" aria-label="MIB Home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" class="brand-mark-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="mib-ring" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#0C0D12"></stop>
+                <stop offset=".5" stop-color="#1B2A3B"></stop>
+                <stop offset="1" stop-color="#0C0D12"></stop>
+              </linearGradient>
+              <radialGradient id="mib-orb">
+                <stop stop-color="#1B2A3B"></stop>
+                <stop offset=".65" stop-color="#0C0D12"></stop>
+                <stop offset="1" stop-color="#050608"></stop>
+              </radialGradient>
+              <path id="mib-track" d="M 300 90 A 135 24 0 1 1 30 90 A 135 24 0 1 1 300 90"></path>
+            </defs>
+            <g fill="none" stroke="url(#mib-ring)" stroke-width="2.2">
+              <use href="#mib-track"></use>
+              <use href="#mib-track" transform="rotate(29 165 90)"></use>
+              <use href="#mib-track" transform="rotate(-29 165 90)"></use>
+            </g>
+            <g transform="rotate(0 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#mib-track"></mpath></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#mib-track"></mpath></animateMotion></circle>
+            </g>
+            <g transform="rotate(29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-1s" repeatCount="indefinite"><mpath href="#mib-track"></mpath></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="8.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#mib-track"></mpath></animateMotion></circle>
+            </g>
+            <g transform="rotate(-29 165 90)" fill="url(#mib-orb)">
+              <circle r="7.5"><animateMotion dur="9s" begin="-2s" repeatCount="indefinite"><mpath href="#mib-track"></mpath></animateMotion></circle>
+              <circle r="7.5"><animateMotion dur="9s" begin="-6.5s" repeatCount="indefinite"><mpath href="#mib-track"></mpath></animateMotion></circle>
+            </g>
+          </svg>
+          <span class="brand-wordmark">MIB</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="http://127.0.0.1:5500/mib-website/index.html" class="nav-link is-active" aria-current="page"><span class="nav-arrow" aria-hidden="true">▶</span>HOME</a>
+          <a href="http://127.0.0.1:5500/mib-website/reports.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>REPORTS</a>
+          <a href="http://127.0.0.1:5500/mib-website/profile.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>PROFILE</a>
+          <a href="http://127.0.0.1:5500/mib-website/about.html" class="nav-link"><span class="nav-arrow" aria-hidden="true">▶</span>ABOUT</a>
         </nav>
+
+        <button id="mobileNavToggle" type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span>MENU</span>
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+        <a href="http://127.0.0.1:5500/mib-website/index.html" class="mobile-nav-link is-active" aria-current="page">HOME</a>
+        <a href="http://127.0.0.1:5500/mib-website/reports.html" class="mobile-nav-link">REPORTS</a>
+        <a href="http://127.0.0.1:5500/mib-website/profile.html" class="mobile-nav-link">PROFILE</a>
+        <a href="http://127.0.0.1:5500/mib-website/about.html" class="mobile-nav-link">ABOUT</a>
+      </nav>
     </header>
-    <main id="content">
-        <section class="hero">
-            <div class="hero-copy">
-                <h1>MORE<br><em> SECRETIVE </em><br>THAN THE C.I.A. - <br>MORE<br><em>POWERFUL</em><br>THAN THE
-                    F.B.I.</em></h1>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="home-cipher-shell">
+        <section class="home-cipher-hero" aria-label="Terminal Overview">
+          <div class="home-cipher-copy">
+            <h1 id="homeWelcomeHeading" class="home-cipher-title">WELCOME BACK, 028.</h1>
+
+            <div id="homeHeroSubline" class="main-case-pill home-status-pill">ONE REPORT PENDING.</div>
+
+            <p id="homeHeroBodyPending" class="home-cipher-desc">
+              COMPLETE YOUR ASSIGNED LEVEL 01 FILINGS BEFORE SHIFT CLOSE. DO NOT ACCESS FILES ABOVE YOUR CLEARANCE.
+            </p>
+            <p id="homeHeroBodyUnlocked" class="home-cipher-desc home-cipher-desc--breach" hidden="">
+              ALL LEVEL 01 SHIFT FILINGS VERIFIED. A CLEARANCE MIGRATION ANOMALY HAS EXPOSED A RESTRICTED RECORD INSIDE YOUR ARCHIVE.
+            </p>
+
+            <div class="home-cipher-actions">
+              <a id="homePrimaryCta" href="http://127.0.0.1:5500/mib-website/reports.html" class="btn btn-primary">OPEN REPORTS</a>
+              <a href="http://127.0.0.1:5500/mib-website/about.html" class="btn">ABOUT MIB</a>
             </div>
-            <div class="hero-art"><img src="mib.jpg" alt="Men in Black agents">
+          </div>
+
+          <div class="home-globe-stage" aria-hidden="true">
+            <div class="home-globe-canvas-wrap">
+              <canvas id="homeDottedGlobe" width="660" height="370" class="home-globe-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="cipher-cards-band" aria-label="Assigned Case Reports">
+            <a href="http://127.0.0.1:5500/mib-website/report-001.html" class="cipher-card" data-home-card="001">
+              <div class="cipher-card-top">
+                <svg class="cipher-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="13" rx="9" ry="4" stroke="currentColor" stroke-width="1.6"></ellipse>
+                  <path d="M8 11 C8 7 16 7 16 11" stroke="currentColor" stroke-width="1.5"></path>
+                </svg>
+                <span class="cipher-card-status" data-status-tag="001">FILED</span>
+              </div>
+              <div class="cipher-card-body">
+                <h2 class="cipher-card-title">CASE #001 — EDGAR THE BUG</h2>
+                <p class="cipher-card-desc">
+                  UNAUTHORIZED BUG INCURSION IN MANHATTAN &amp; FLUSHING MEADOWS. ARQUILLIAN GALAXY RECOVERY LOG.
+                </p>
+              </div>
+            </a>
+
+            <a href="http://127.0.0.1:5500/mib-website/report-002.html" class="cipher-card" data-home-card="002">
+              <div class="cipher-card-top">
+                <svg class="cipher-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <polygon points="12,3 17,9 17,20 7,20 7,9" stroke="currentColor" stroke-width="1.5"></polygon>
+                  <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.4"></circle>
+                </svg>
+                <span class="cipher-card-status" data-status-tag="002">TO REVIEW</span>
+              </div>
+              <div class="cipher-card-body">
+                <h2 class="cipher-card-title">CASE #002 — AMONI-RAM</h2>
+                <p class="cipher-card-desc">
+                  EXTRADIMENSIONAL BRONZE-AGE DESERT METROPOLIS &amp; AUTONOMOUS BRASS AUTOMATA. ACTIVE RELOCATION.
+                </p>
+              </div>
+            </a>
+
+            <a id="homeCard028" href="http://127.0.0.1:5500/mib-website/report-028.html" class="cipher-card is-locked" data-home-card="028" data-secret="true">
+              <div class="cipher-card-top">
+                <svg class="cipher-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" stroke="currentColor" stroke-width="1.5"></rect>
+                  <path d="M8 10 V7 A4 4 0 0 1 16 7 V10" stroke="currentColor" stroke-width="1.5"></path>
+                </svg>
+                <span class="cipher-card-status" data-status-tag="028">LOCKED // LVL 02+</span>
+              </div>
+              <div class="cipher-card-body">
+                <h2 id="homeCard028Title" class="cipher-card-title">INCIDENT ▇▇▇▇▇▇ — SEALED</h2>
+                <p id="homeCard028DescLocked" class="cipher-card-desc">
+                  CLEARANCE LEVEL 02+ REQUIRED. FINISH BOTH LEVEL 01 REPORT FILINGS BEFORE SHIFT SIGN-OFF.
+                </p>
+                <p id="homeCard028DescUnlocked" class="cipher-card-desc" hidden="">
+                  CLEARANCE MIGRATION FAULT DETECTED. RESTRICTED SUBJECT FILE EXPOSED DURING UPDATE v4.2.
+                </p>
+              </div>
+            </a>
+          </div>
         </section>
 
-        <!-- ABOUT -->
-        <section class="directory" id="divisions">
-            <div class="section reveal">
-                <div>
-                    <h2>Any information given or learned is <em>TOP SECRET.</em></h2>
+        <section class="home-manifesto" aria-label="Agency Mission Statement">
+          <h2 class="home-manifesto-title">
+            WE MONITOR EXTRATERRESTRIAL PRESENCE AND PROTECT THE VEIL OF EVERYDAY LIFE ON EARTH.
+          </h2>
+        </section>
 
-                    <p class="section-text">
-                        A person is smart. People are dumb, panicky dangerous animals and you know it. Fifteen hundred
-                        years ago everybody knew the Earth was the center of the universe. Five hundred years ago,
-                        everybody knew the Earth was flat, and fifteen minutes ago, you knew that humans were alone on
-                        this planet. Imagine what you'll know tomorrow.
-                    </p>
+        <section class="home-split-band" aria-label="System Notice and Agency Mandate">
+          <div class="home-split-grid">
+            <article id="homeNoticeCard" class="home-tall-card">
+              <div class="home-tall-head">
+                <h3 class="home-tall-title">SYSTEM NOTICE</h3>
+                <span id="homeQuotaBadge" class="home-quota-badge">1 / 2 FILED</span>
+              </div>
+              <div class="home-tall-foot">
+                <div id="homeQuotaBarWrap" class="quota-bar-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                  <div id="homeQuotaFill" class="quota-bar-fill" style="width: 50%;"></div>
                 </div>
-            </div>
+                <p id="homeNoticeNormal" class="home-tall-copy">
+                  NETWORK UPDATE v4.2 MIGRATION IN PROGRESS. COMPLETE BOTH PENDING LEVEL 01 FILINGS. EMPLOYEES ARE WARNED NOT TO OPEN FILES ABOVE CLEARANCE LEVEL 01.
+                </p>
+                <div id="homeNoticeBreach" class="home-breach-wrap" hidden="">
+                  <p class="home-tall-copy home-tall-copy--danger">
+                    SYSTEM ANOMALY // UPDATE v4.2: SEALED FILE INCIDENT 028 BYPASSED LEVEL 02+ RESTRICTIONS DURING MIGRATION. DO NOT OPEN RESTRICTED FILES.
+                  </p>
+                  <a href="http://127.0.0.1:5500/mib-website/report-028.html" class="btn btn-danger btn-sm">OPEN INCIDENT 028 →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="home-tall-card">
+              <div class="home-tall-head">
+                <h3 class="home-tall-title">AGENCY MANDATE</h3>
+                <span class="meta-label">EST. 1956</span>
+              </div>
+              <div class="home-tall-foot">
+                <p class="home-tall-copy">
+                  MORE SECRETIVE THAN THE C.I.A. MORE POWERFUL THAN THE F.B.I. OPERATING INDEPENDENTLY FROM BATTERY PARK HQ TO REGULATE OFF-WORLD ASYLUM AND PRESERVE GLOBAL NORMALCY.
+                </p>
+                <a href="http://127.0.0.1:5500/mib-website/about.html" class="home-inline-link">OPEN ABOUT DOSSIER →</a>
+              </div>
+            </article>
+          </div>
         </section>
 
-        <section class="demo reveal" id="demo">
-            <div>
-                <h2>INITIATE<br><em>PROTOCOL 028</em></h2>
-                <p>
-                    Unfortunately, you know too much. Please stare at the stick on the right and click the button below.
-                </p><button class="action flash-trigger" type="button">Activate</button><span class="status"
-                    role="status" aria-live="polite"></span>
-            </div>
-            <div class="device" aria-hidden="true">
-                <div class="device-light"></div>
-                <div class="device-body"></div>
-            </div>
+        <section class="home-viewfinder-band" aria-label="Battery Park Visual Archive">
+          <figure class="home-viewfinder-frame">
+            <img src="index_files/mib_5T8k.jpg" alt="Men in Black senior field operatives at Battery Park headquarters" class="home-viewfinder-img" loading="lazy">
+            <div class="home-viewfinder-tint" aria-hidden="true"></div>
+            <span class="vf-corner vf-corner--tl" aria-hidden="true"></span>
+            <span class="vf-corner vf-corner--tr" aria-hidden="true"></span>
+            <span class="vf-corner vf-corner--bl" aria-hidden="true"></span>
+            <span class="vf-corner vf-corner--br" aria-hidden="true"></span>
+            <figcaption class="home-viewfinder-caption">
+              <span>ARCHIVE VISUAL FEED // BATTERY PARK HQ</span>
+              <span>CLEARANCE LEVEL 01</span>
+            </figcaption>
+          </figure>
         </section>
+      </div>
     </main>
-    <footer>We do not hold responsible for any memory losses after PROTOCOL 028 is activated.</footer>
-    <div class="flash-overlay" aria-hidden="true"></div>
-</body>
 
-</html>
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <span>&lt; CONNECTION SECURED &gt;</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden=""></div>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
